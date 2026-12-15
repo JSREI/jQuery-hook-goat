@@ -33,7 +33,7 @@ jobs:
       - name: case.json lint and generated files are up to date
         working-directory: tools
         run: |
-          node verify.mjs --lint --json --report reports/lint.json > /dev/null
+          node verify.mjs --lint-only --json --report reports/lint.json
           node build.mjs --check
           node export-index.mjs --check
           node coverage-matrix.mjs --check

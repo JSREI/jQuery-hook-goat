@@ -25,6 +25,7 @@ node build.mjs <slug>          # 只构建指定靶场（不动文档）
 
 node verify.mjs                # 验收全部靶场
 node verify.mjs --lint         # 先做 case.json 结构检查再验收
+node verify.mjs --lint-only    # 只做结构检查，不需要 Chrome（CI 用）
 node verify.mjs <slug>...      # 只验收指定靶场
 node verify.mjs --json --report reports/verify-report.json   # 机器可读结果
 

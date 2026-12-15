@@ -27,11 +27,15 @@ const toolsDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(toolsDir, '..');
 
 function parseArgs(argv) {
-    const options = {slugs: [], json: false, lint: false, report: null, hookFile: null, verbose: false};
+    const options = {slugs: [], json: false, lint: false, lintOnly: false, report: null, hookFile: null, verbose: false};
     for (let i = 0; i < argv.length; i++) {
         const arg = argv[i];
         if (arg === '--json') {
             options.json = true;
+        } else if (arg === '--lint-only') {
+            // 只做 case.json 结构检查，不需要 Chrome
+            options.lint = true;
+            options.lintOnly = true;
         } else if (arg === '--lint') {
             options.lint = true;
         } else if (arg === '--report') {
@@ -51,9 +55,15 @@ function parseArgs(argv) {
 
 function applyLint(cases, options) {
     let failed = false;
+    const reports = [];
     for (const manifest of cases) {
         const result = lintCase(repoRoot, manifest);
+        reports.push(result);
         if (options.json) {
+            // JSON 模式下由调用方汇总输出
+            if (result.problems.length) {
+                failed = true;
+            }
             continue;
         }
         for (const problem of result.problems) {
@@ -64,7 +74,7 @@ function applyLint(cases, options) {
             console.warn(`! lint ${warning}`);
         }
     }
-    return failed;
+    return {failed, reports};
 }
 
 async function main() {
@@ -85,9 +95,36 @@ async function main() {
     const cases = targets.map(slug => loadCase(repoRoot, slug));
 
     if (options.lint) {
-        const lintFailed = applyLint(cases, options);
-        if (lintFailed) {
+        const {failed, reports} = applyLint(cases, options);
+        if (options.json) {
+            const lintReport = {
+                generatedAt: new Date().toISOString(),
+                cases: reports.map(report => ({
+                    file: report.file,
+                    problems: report.problems,
+                    warnings: report.warnings,
+                })),
+                summary: {
+                    total: reports.length,
+                    problems: reports.reduce((sum, report) => sum + report.problems.length, 0),
+                    warnings: reports.reduce((sum, report) => sum + report.warnings.length, 0),
+                },
+            };
+            const lintReportPath = options.report === null
+                ? path.join(toolsDir, 'reports', 'lint.json')
+                : path.resolve(toolsDir, options.report);
+            fs.mkdirSync(path.dirname(lintReportPath), {recursive: true});
+            fs.writeFileSync(lintReportPath, JSON.stringify(lintReport, null, 2) + '\n');
+        }
+        if (failed) {
             process.exit(1);
+        }
+        // --lint-only：结构检查完成后直接退出，不启动浏览器
+        if (options.lintOnly) {
+            if (!options.json) {
+                console.log(`lint 通过（${reports.length} 个靶场）`);
+            }
+            return;
         }
     }
 
