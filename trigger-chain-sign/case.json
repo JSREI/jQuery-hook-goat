@@ -1,0 +1,48 @@
+{
+  "slug": "trigger-chain-sign",
+  "title": "链式触发签名靶场",
+  "order": 15,
+  "difficulty": 2,
+  "summary": "点“完成”按钮却由隐藏的“确认提交”发出请求——中间靠 trigger('click') 串联。顺着第一个回调往下读才能找到签名。",
+  "goal": "还原 chain 的生成逻辑，并说明请求实际由哪个按钮发起",
+  "skills": [
+    "trigger 主动触发",
+    "隐藏按钮",
+    "回调链追踪"
+  ],
+  "verify": [
+    {
+      "description": "点击“完成”后，请求应带上正确的 chain，且 step=confirm",
+      "actions": [
+        {
+          "type": "click",
+          "selector": "#finishBtn"
+        },
+        {
+          "type": "wait",
+          "ms": 200
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "ticket=42&step=confirm&chain=abafaf479211845d0c",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "两个按钮上都有 click 标记：第一个负责转发，第二个才是真实入口",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#finishBtn",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    },
+    {
+      "description": "隐藏的确认按钮同样被标记",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#confirmBtn",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    }
+  ]
+}

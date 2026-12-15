@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空格多事件签名靶场</title>
+    <link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+    <header class="case-header">
+        <h1>空格多事件签名靶场</h1>
+        <span class="case-badge">难度 ★★ · 空格分隔多事件</span>
+    </header>
+    <main class="case-main">
+        <div class="case-card">
+            <h2>工号登记</h2>
+            <p style="font-size:13px;color:#68788c;margin:0 0 14px;">
+                工号输入框对“回车”和“失焦”都会提交，但请求里的 <code>code</code> 只应生成一次。<code>on('keydown blur', fn)</code> 的写法让两个事件共用同一属性。
+            </p>
+            <div class="case-field">
+                <label for="staffId">工号</label>
+                <input type="text" id="staffId" value="alice">
+            </div>
+            <div id="multiStatus" class="case-status"></div>
+        </div>
+    </main>
+    <footer class="case-footer">
+        搞不定？<a href="../README.md" target="_blank">点此查看图文解说</a> ·
+        <a href="../../index.html">返回靶场目录</a>
+    </footer>
+    <script src="../../assets/libs/jquery-3.5.1.min.js"></script>
+    <script src="../../assets/libs/crypto-js-4.1.1.min.js"></script>
+    <script>
+{{LOGIC_BEFORE}}
+
+{{LOGIC}}
+
+{{LOGIC_AFTER}}
+    </script>
+</body>
+</html>

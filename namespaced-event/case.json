@@ -1,0 +1,49 @@
+{
+  "slug": "namespaced-event",
+  "title": "命名空间事件签名靶场",
+  "difficulty": 2,
+  "summary": "点击“提交”按钮后账号会被签名提交，但同一元素上还挂着一个同名事件；hook 属性名里能看出命名空间。",
+  "goal": "还原 account 参数的签名算法，并解释为什么同一元素上有两个 click 事件属性",
+  "skills": [
+    "事件命名空间",
+    "event.namespace",
+    "多事件共存"
+  ],
+  "noiseBlocks": 460,
+  "verify": [
+    {
+      "description": "输入账号 alice 并点击临时保存后，请求应带正确的 sign",
+      "actions": [
+        {
+          "type": "type",
+          "selector": "#account",
+          "text": "alice"
+        },
+        {
+          "type": "click",
+          "selector": "#saveBtn"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "account=alice&sign=b73523c747c144bb"
+      }
+    },
+    {
+      "description": "Hook 应把带命名空间的 click 事件标记为 click_dot_goat",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#saveBtn",
+        "attrPrefix": "cc11001100-jquery-click_dot_goat-event-function"
+      }
+    },
+    {
+      "description": "同一按钮上还存在不带命名空间的 click 事件",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#saveBtn",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    }
+  ],
+  "order": 4
+}

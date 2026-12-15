@@ -1,0 +1,46 @@
+{
+  "slug": "form-submit-sign",
+  "title": "表单提交加密参数靶场",
+  "order": 1,
+  "difficulty": 1,
+  "summary": "表单提交时凭空多出一个 sign 参数，找出它的生成逻辑。",
+  "goal": "还原 sign 参数的生成逻辑",
+  "skills": [
+    "jQuery 事件定位",
+    "隐藏参数",
+    "动态 Hook"
+  ],
+  "noiseBlocks": 0,
+  "verify": [
+    {
+      "description": "输入用户名和密码点击登录后，表单 GET 请求应带上正确的 sign",
+      "actions": [
+        {
+          "type": "type",
+          "selector": "#username",
+          "text": "alice"
+        },
+        {
+          "type": "type",
+          "selector": "#password",
+          "text": "goat2024"
+        },
+        {
+          "type": "click",
+          "selector": "#loginForm button"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "username=alice&password=goat2024&sign=YWxpY2U6Z29hdDIwMjQ="
+      }
+    },
+    {
+      "description": "hook 应把 click 事件标记到登录按钮上",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#loginForm button",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    }
+  ]
+}

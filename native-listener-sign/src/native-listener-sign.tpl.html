@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>原生监听混用盲区靶场</title>
+    <link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+    <header class="case-header">
+        <h1>原生监听混用盲区靶场</h1>
+        <span class="case-badge">难度 ★★ · addEventListener</span>
+    </header>
+    <main class="case-main">
+        <div class="case-card">
+            <h2>老系统登录</h2>
+            <p style="font-size:13px;color:#68788c;margin:0 0 14px;">
+                页面里既有 jQuery 也有原生事件监听。请求里的 <code>sig</code> 不是 jQuery 绑定的——目标：找出它真正的来源。
+            </p>
+            <div class="case-field">
+                <label for="username">用户名</label>
+                <input type="text" id="username" placeholder="alice">
+            </div>
+            <div class="case-field">
+                <label for="password">密码</label>
+                <input type="password" id="password" placeholder="goat2024">
+            </div>
+            <button type="button" id="loginBtn" class="case-btn">登录</button>
+            <div id="nativeStatus" class="case-status"></div>
+        </div>
+    </main>
+    <footer class="case-footer">
+        搞不定？<a href="../README.md" target="_blank">点此查看图文解说</a> ·
+        <a href="../../index.html">返回靶场目录</a>
+    </footer>
+    <script src="../../assets/libs/jquery-3.5.1.min.js"></script>
+    <script src="../../assets/libs/crypto-js-4.1.1.min.js"></script>
+    <script>
+{{LOGIC_BEFORE}}
+
+{{LOGIC}}
+
+{{LOGIC_AFTER}}
+    </script>
+</body>
+</html>

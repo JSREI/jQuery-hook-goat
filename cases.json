@@ -1,0 +1,1387 @@
+{
+  "version": 1,
+  "description": "jQuery Hook Goat 靶场索引：动作与断言均为纯数据，任何语言都可以照着复刻验收。",
+  "hook": {
+    "file": "tools/hooks/jquery-hook-0.4.js",
+    "version": "0.4",
+    "attrPrefix": "cc11001100",
+    "globalPrefix": "cc11001100__"
+  },
+  "verifyCommand": "node tools/verify.mjs --json --report tools/reports/verify-report.json",
+  "reportSchema": "tools/reports/verify-report.json",
+  "total": 24,
+  "cases": [
+    {
+      "slug": "form-submit-sign",
+      "title": "表单提交加密参数靶场",
+      "difficulty": 1,
+      "order": 1,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/form-submit-sign/form-submit-sign.html",
+      "page": "form-submit-sign/form-submit-sign.html",
+      "summary": "表单提交时凭空多出一个 sign 参数，找出它的生成逻辑。",
+      "goal": "还原 sign 参数的生成逻辑",
+      "skills": [
+        "jQuery 事件定位",
+        "隐藏参数",
+        "动态 Hook"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "输入用户名和密码点击登录后，表单 GET 请求应带上正确的 sign",
+          "actions": [
+            {
+              "type": "type",
+              "selector": "#username",
+              "text": "alice"
+            },
+            {
+              "type": "type",
+              "selector": "#password",
+              "text": "goat2024"
+            },
+            {
+              "type": "click",
+              "selector": "#loginForm button"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "username=alice&password=goat2024&sign=YWxpY2U6Z29hdDIwMjQ="
+          }
+        },
+        {
+          "description": "hook 应把 click 事件标记到登录按钮上",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#loginForm button",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "keyboard-shortcut",
+      "title": "键盘快捷键登录靶场",
+      "difficulty": 1,
+      "order": 2,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/keyboard-shortcut/keyboard-shortcut.html",
+      "page": "keyboard-shortcut/keyboard-shortcut.html",
+      "summary": "看不到登录按钮时，试着在密码框里按回车——请求的触发点是 keydown，而不是 click。",
+      "goal": "找出在密码框按回车后发送的 digest 参数的计算方式",
+      "skills": [
+        "keydown 事件",
+        "非 click 触发点",
+        "事件属性排查"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "在用户名输入 alice、密码输入 goat2024 后按回车，请求体应带正确的 digest",
+          "actions": [
+            {
+              "type": "type",
+              "selector": "#username",
+              "text": "alice"
+            },
+            {
+              "type": "type",
+              "selector": "#password",
+              "text": "goat2024"
+            },
+            {
+              "type": "press",
+              "key": "Enter"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "verify",
+            "method": "POST",
+            "bodyContains": "\"digest\":\"9582c46a47554236c6552682\""
+          }
+        },
+        {
+          "description": "Hook 应把事件标记为 keydown（而不是 click）",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#password",
+            "attrPrefix": "cc11001100-jquery-keydown-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "delegated-event",
+      "title": "委托事件签名靶场",
+      "difficulty": 2,
+      "order": 3,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/delegated-event/delegated-event.html",
+      "page": "delegated-event/delegated-event.html",
+      "summary": "点击列表项时请求会带上一个 token 参数，但按钮上没有任何事件属性——因为事件是委托绑定在父容器上的。",
+      "goal": "找出列表项点击后 token 参数的加密逻辑",
+      "skills": [
+        "事件委托",
+        "delegate",
+        "on(selector)",
+        "父容器排查"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "点击编号为 C3072 的列表项后，请求中应带上正确的 token",
+          "actions": [
+            {
+              "type": "click",
+              "selector": "#itemList .item-btn[data-code='C3072']"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "code=C3072&token=59e1ebe006c1c0a1b824"
+          }
+        },
+        {
+          "description": "Hook 标记应打在容器 #itemList 上（因为使用了事件委托）",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#itemList",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "namespaced-event",
+      "title": "命名空间事件签名靶场",
+      "difficulty": 2,
+      "order": 4,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/namespaced-event/namespaced-event.html",
+      "page": "namespaced-event/namespaced-event.html",
+      "summary": "点击“提交”按钮后账号会被签名提交，但同一元素上还挂着一个同名事件；hook 属性名里能看出命名空间。",
+      "goal": "还原 account 参数的签名算法，并解释为什么同一元素上有两个 click 事件属性",
+      "skills": [
+        "事件命名空间",
+        "event.namespace",
+        "多事件共存"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "输入账号 alice 并点击临时保存后，请求应带正确的 sign",
+          "actions": [
+            {
+              "type": "type",
+              "selector": "#account",
+              "text": "alice"
+            },
+            {
+              "type": "click",
+              "selector": "#saveBtn"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "account=alice&sign=b73523c747c144bb"
+          }
+        },
+        {
+          "description": "Hook 应把带命名空间的 click 事件标记为 click_dot_goat",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#saveBtn",
+            "attrPrefix": "cc11001100-jquery-click_dot_goat-event-function"
+          }
+        },
+        {
+          "description": "同一按钮上还存在不带命名空间的 click 事件",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#saveBtn",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ajax-signature",
+      "title": "Ajax 全局签名靶场",
+      "difficulty": 3,
+      "order": 5,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/ajax-signature/ajax-signature.html",
+      "page": "ajax-signature/ajax-signature.html",
+      "summary": "所有请求都会被全局拦截器追加一个 X-Sign 请求头，处理函数通过 $.ajaxSetup 注册——hook 会把它挂到全局变量。",
+      "goal": "还原 X-Sign 请求头的生成算法",
+      "skills": [
+        "$.ajaxSetup",
+        "beforeSend",
+        "请求头签名"
+      ],
+      "hookExpectation": "none",
+      "mock": [],
+      "steps": [
+        {
+          "description": "点击查询后发出的 ajax 请求应带上正确的 X-Sign 请求头",
+          "actions": [
+            {
+              "type": "selectOption",
+              "selector": "#city",
+              "value": "beijing"
+            },
+            {
+              "type": "click",
+              "selector": "#queryBtn"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "api/weather.json",
+            "method": "GET",
+            "headerName": "x-sign",
+            "headerContains": "c0300b215e5f1d751bef3636"
+          }
+        },
+        {
+          "description": "hook 应把 ajaxSetup 的配置对象挂到全局变量 cc11001100__ajaxSetup__1，其 beforeSend 就是签名函数",
+          "actions": [],
+          "expectEvaluate": {
+            "equals": true,
+            "expression": "typeof window['cc11001100__ajaxSetup__1'] === 'object' && typeof window['cc11001100__ajaxSetup__1'].beforeSend === 'function'"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "object-form-event",
+      "title": "对象式绑定盲区靶场",
+      "difficulty": 3,
+      "order": 6,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/object-form-event/object-form-event.html",
+      "page": "object-form-event/object-form-event.html",
+      "summary": "下单逻辑用 $('#form').on({ submit: handler }) 的对象式写法绑定。jQuery Hook 0.4 对对象式 on 存在盲区——这正是本靶场要暴露的问题。",
+      "goal": "在 hook 没有直接标记的情况下，仍然找到签名参数的计算位置",
+      "skills": [
+        "on 对象式绑定",
+        "Hook 盲区",
+        "$.fn.one",
+        "断点与源码搜索"
+      ],
+      "hookExpectation": "blind",
+      "mock": [],
+      "steps": [
+        {
+          "description": "提交订单表单后，请求参数应带正确的 check 值",
+          "actions": [
+            {
+              "type": "submit",
+              "selector": "#orderForm"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "pid=ITEM-7788&qty=12&check=970282039F8AAEB5"
+          }
+        },
+        {
+          "description": "hook 0.4 的已知盲区：对象式 on 不会在表单上留下属性",
+          "actions": [],
+          "expectNoElementAttr": {
+            "selector": "#orderForm",
+            "attrPrefix": "cc11001100-jquery-submit-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "aes-decrypt",
+      "title": "响应解密靶场",
+      "difficulty": 2,
+      "order": 7,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/aes-decrypt/aes-decrypt.html",
+      "page": "aes-decrypt/aes-decrypt.html",
+      "summary": "接口返回的是一串密文，页面却能正常渲染报表——解密发生在 ajax 成功回调里，而回调里找不到明文。",
+      "goal": "还原解密算法、密钥与 IV，并解出 10 月 1 日那一行的金额",
+      "skills": [
+        "ajax success 回调",
+        "AES-CBC 解密",
+        "密钥/IV 定位"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "页面应能在点击“加载报表”后渲染出解密后的三行数据",
+          "actions": [
+            {
+              "type": "click",
+              "selector": "#loadBtn"
+            },
+            {
+              "type": "wait",
+              "ms": 300
+            }
+          ],
+          "expectEvaluate": {
+            "equals": 3,
+            "expression": "document.querySelectorAll('#reportBody tr').length"
+          }
+        },
+        {
+          "description": "第一行金额应为 12800（说明解密算法可复现）",
+          "actions": [
+            {
+              "type": "click",
+              "selector": "#loadBtn"
+            },
+            {
+              "type": "wait",
+              "ms": 300
+            }
+          ],
+          "expectEvaluate": {
+            "equals": "12800",
+            "expression": "document.querySelector('#reportBody tr td:nth-child(2)').textContent.trim()"
+          }
+        },
+        {
+          "description": "解密调用链入口应在 #loadBtn 的 click 回调上",
+          "actions": [
+            {
+              "type": "click",
+              "selector": "#loadBtn"
+            },
+            {
+              "type": "wait",
+              "ms": 300
+            }
+          ],
+          "expectElementAttr": {
+            "selector": "#loadBtn",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "change-event-sign",
+      "title": "下拉选项变更签名靶场",
+      "difficulty": 1,
+      "order": 8,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/change-event-sign/change-event-sign.html",
+      "page": "change-event-sign/change-event-sign.html",
+      "summary": "选择仓库下拉项时自动发出预览请求，参数里的 tok 由 change 回调生成——同一下拉框上还挂着一个无关的 mousedown 事件。",
+      "goal": "还原 tok 的生成逻辑（注意它混入了调拨数量）",
+      "skills": [
+        "change 事件",
+        "表单控件事件",
+        "干扰事件排除"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "把仓库切换到 WH-B 后，请求应带上正确的 tok",
+          "actions": [
+            {
+              "type": "selectOption",
+              "selector": "#warehouse",
+              "value": "WH-B"
+            },
+            {
+              "type": "wait",
+              "ms": 200
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "warehouse=WH-B&qty=24&tok=2d2bf86e67ba",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "真实入口应标记在 #warehouse 的 change 属性上",
+          "actions": [
+            {
+              "type": "selectOption",
+              "selector": "#warehouse",
+              "value": "WH-B"
+            },
+            {
+              "type": "wait",
+              "ms": 200
+            }
+          ],
+          "expectElementAttr": {
+            "selector": "#warehouse",
+            "attrPrefix": "cc11001100-jquery-change-event-function"
+          }
+        },
+        {
+          "description": "同一下拉框上的 mousedown 只是干扰项，不应出现加密相关的标记",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#warehouse",
+            "attrPrefix": "cc11001100-jquery-mousedown-event-function"
+          }
+        },
+        {
+          "description": "页面状态应展示校验码，说明本地算法可复现",
+          "actions": [
+            {
+              "type": "selectOption",
+              "selector": "#warehouse",
+              "value": "WH-B"
+            },
+            {
+              "type": "wait",
+              "ms": 200
+            }
+          ],
+          "expectEvaluate": {
+            "expression": "document.querySelector('#previewBox').textContent.trim()",
+            "equals": "调拨校验码 tok=2d2bf86e67ba"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "input-value-sign",
+      "title": "输入框实时签名靶场",
+      "difficulty": 1,
+      "order": 9,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/input-value-sign/input-value-sign.html",
+      "page": "input-value-sign/input-value-sign.html",
+      "summary": "输入用户名时就实时发出预检请求，参数里的 fp 指纹是由 input 回调生成的，而且偷偷把密码也拼了进去。",
+      "goal": "还原 fp 的计算方式，并说明它为什么依赖密码框的值",
+      "skills": [
+        "input 事件",
+        "实时预检",
+        "取相邻输入框的值"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "在用户名框输入 alice 后，请求应带上正确的 fp",
+          "actions": [
+            {
+              "type": "type",
+              "selector": "#password",
+              "text": "goat2024"
+            },
+            {
+              "type": "type",
+              "selector": "#username",
+              "text": "alice"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "username=alice&fp=9582c46a47554236",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "真实入口应标记在 #username 的 input 属性上",
+          "actions": [
+            {
+              "type": "type",
+              "selector": "#username",
+              "text": "alice"
+            }
+          ],
+          "expectElementAttr": {
+            "selector": "#username",
+            "attrPrefix": "cc11001100-jquery-input-event-function"
+          }
+        },
+        {
+          "description": "密码框的 input 只是干扰项，但也确实被绑定了",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#password",
+            "attrPrefix": "cc11001100-jquery-input-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mousedown-drag-sign",
+      "title": "拖拽排序签名靶场",
+      "difficulty": 2,
+      "order": 10,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/mousedown-drag-sign/mousedown-drag-sign.html",
+      "page": "mousedown-drag-sign/mousedown-drag-sign.html",
+      "summary": "按住卡片开始拖拽时上报 dragTok，触发点是 mousedown，且令牌混入了鼠标坐标——静态看代码猜不出值，必须进回调观察。",
+      "goal": "还原 dragTok 的生成逻辑，并说明鼠标坐标如何参与计算",
+      "skills": [
+        "mousedown 事件",
+        "事件对象取值",
+        "委托 click 干扰项"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "在卡片 drag-7 上按下鼠标，请求应带上 dragTok 和实际鼠标纵坐标",
+          "actions": [
+            {
+              "type": "mouseDown",
+              "selector": ".drag-item[data-id='drag-7']"
+            },
+            {
+              "type": "wait",
+              "ms": 200
+            },
+            {
+              "type": "mouseUp"
+            }
+          ],
+          "expectRequest": {
+            "urlRegex": "id=drag-7&y=\\d+&dragTok=[0-9a-f]{20}",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "卡片上应留下 mousedown 的 hook 标记（而不是 click）",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": ".drag-item[data-id='drag-7']",
+            "attrPrefix": "cc11001100-jquery-mousedown-event-function"
+          }
+        },
+        {
+          "description": "容器上的 click 委托是干扰项，标记在容器而不是卡片",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#dragList",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dblclick-verify",
+      "title": "双击二次确认靶场",
+      "difficulty": 1,
+      "order": 11,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/dblclick-verify/dblclick-verify.html",
+      "page": "dblclick-verify/dblclick-verify.html",
+      "summary": "删除用户需要双击确认，单次 click 只会切换按钮样式。请求里的 conf 由 dblclick 简写回调生成。",
+      "goal": "还原 conf 的算法，并指出为什么单击没有请求",
+      "skills": [
+        "dblclick 事件",
+        "click 误导项",
+        "简写方法 Hook"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "双击 alice 的删除按钮后，请求应带上正确的 conf",
+          "actions": [
+            {
+              "type": "dblclick",
+              "selector": ".del-btn[data-name='alice']"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "name=alice&conf=2bd806c97f0e00af",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "按钮上应同时存在 click（干扰）和 dblclick（真实）两个 Hook 标记",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": ".del-btn[data-name='alice']",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        },
+        {
+          "description": "dblclick 才是加密入口",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": ".del-btn[data-name='alice']",
+            "attrPrefix": "cc11001100-jquery-dblclick-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "native-listener-sign",
+      "title": "原生监听混用盲区靶场",
+      "difficulty": 2,
+      "order": 12,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/native-listener-sign/native-listener-sign.html",
+      "page": "native-listener-sign/native-listener-sign.html",
+      "summary": "按钮上确实有 jQuery click 的 Hook 标记，但跟进去只有一句提示；真正签名的是同一按钮上的原生 addEventListener——jQuery Hook 覆盖不到。",
+      "goal": "在 jQuery Hook 指错方向的情况下，找到 sig 的真正来源",
+      "skills": [
+        "addEventListener 原生监听",
+        "Hook 覆盖范围",
+        "事件监听面板 / XHR 断点"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "点击登录后，请求应带上原生监听生成的 sig",
+          "actions": [
+            {
+              "type": "type",
+              "selector": "#username",
+              "text": "alice"
+            },
+            {
+              "type": "type",
+              "selector": "#password",
+              "text": "goat2024"
+            },
+            {
+              "type": "click",
+              "selector": "#loginBtn"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "username=alice&sig=2a95f315c230e77d",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "干扰项：按钮上确实有 jQuery click 标记，但它不是加密入口",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#loginBtn",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        },
+        {
+          "description": "原生监听不会产生第二个 jQuery 标记，只有一个 jQuery 回调",
+          "actions": [
+            {
+              "type": "click",
+              "selector": "#loginBtn"
+            }
+          ],
+          "expectEvaluate": {
+            "expression": "[...document.querySelector('#loginBtn').attributes].filter(a => a.name.startsWith('cc11001100-jquery-click-event-function')).length",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "slug": "each-collect-sign",
+      "title": "批量勾选汇总签名靶场",
+      "difficulty": 2,
+      "order": 13,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/each-collect-sign/each-collect-sign.html",
+      "page": "each-collect-sign/each-collect-sign.html",
+      "summary": "批量出库的 sum 参数来自勾选行的遍历汇总，入口是普通 click，难点在数据流：要单步 each 才能看清汇总串怎么拼。",
+      "goal": "还原汇总串的拼装规则和 sum 的算法",
+      "skills": [
+        "each 遍历",
+        "数据流追踪",
+        ":checked 选择器"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "勾选 SKU-1 与 SKU-3 后汇总，rows 应为按 DOM 顺序的 'SKU-1|5;SKU-3|99'",
+          "actions": [
+            {
+              "type": "click",
+              "selector": ".sku-check[data-sku='SKU-1']"
+            },
+            {
+              "type": "click",
+              "selector": ".sku-check[data-sku='SKU-3']"
+            },
+            {
+              "type": "click",
+              "selector": "#sumBtn"
+            }
+          ],
+          "expectRequest": {
+            "method": "GET",
+            "urlContains": "verify",
+            "query": {
+              "rows": "SKU-1|5;SKU-3|99",
+              "sum": "e9d6d177ac6aeaf5"
+            }
+          }
+        },
+        {
+          "description": "汇总入口应标记在 #sumBtn 的 click 属性上",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#sumBtn",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "global-ajax-sign",
+      "title": "全局 Ajax 数据签名靶场",
+      "difficulty": 3,
+      "order": 14,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/global-ajax-sign/global-ajax-sign.html",
+      "page": "global-ajax-sign/global-ajax-sign.html",
+      "summary": "业务代码里没有任何签名逻辑，但每个 POST 的 body 都多了一个 sign。签名挂在 $.ajaxPrefilter 上，hook 0.4 不覆盖它。",
+      "goal": "找出 sign 的注入位置与计算算法",
+      "skills": [
+        "$.ajaxPrefilter",
+        "全局请求拦截",
+        "调用栈定位"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "点击登录后，POST body 应带上由 ajaxPrefilter 追加的 sign",
+          "actions": [
+            {
+              "type": "type",
+              "selector": "#username",
+              "text": "alice"
+            },
+            {
+              "type": "type",
+              "selector": "#password",
+              "text": "goat2024"
+            },
+            {
+              "type": "click",
+              "selector": "#loginBtn"
+            }
+          ],
+          "expectRequest": {
+            "method": "POST",
+            "urlContains": "verify",
+            "bodyContains": "sign=4e8dca21e21e65eb"
+          }
+        },
+        {
+          "description": "业务按钮上的 click 标记只是干扰，真正签名不在它里面",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#loginBtn",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "trigger-chain-sign",
+      "title": "链式触发签名靶场",
+      "difficulty": 2,
+      "order": 15,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/trigger-chain-sign/trigger-chain-sign.html",
+      "page": "trigger-chain-sign/trigger-chain-sign.html",
+      "summary": "点“完成”按钮却由隐藏的“确认提交”发出请求——中间靠 trigger('click') 串联。顺着第一个回调往下读才能找到签名。",
+      "goal": "还原 chain 的生成逻辑，并说明请求实际由哪个按钮发起",
+      "skills": [
+        "trigger 主动触发",
+        "隐藏按钮",
+        "回调链追踪"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "点击“完成”后，请求应带上正确的 chain，且 step=confirm",
+          "actions": [
+            {
+              "type": "click",
+              "selector": "#finishBtn"
+            },
+            {
+              "type": "wait",
+              "ms": 200
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "ticket=42&step=confirm&chain=abafaf479211845d0c",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "两个按钮上都有 click 标记：第一个负责转发，第二个才是真实入口",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#finishBtn",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        },
+        {
+          "description": "隐藏的确认按钮同样被标记",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#confirmBtn",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "submit-delegate-sign",
+      "title": "委托提交签名靶场",
+      "difficulty": 2,
+      "order": 16,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/submit-delegate-sign/submit-delegate-sign.html",
+      "page": "submit-delegate-sign/submit-delegate-sign.html",
+      "summary": "三张入库单是运行时生成的，submit 通过 on('submit', '.doc-form', fn) 委托在容器上。hook 标记不在表单上，而在容器上。",
+      "goal": "还原 sign 的生成逻辑，并解释为什么表单上没有事件属性",
+      "skills": [
+        "submit 委托",
+        "动态表单",
+        "容器级 Hook"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "提交第一张入库单（WH-A，数量 12）后，请求应带上正确的 sign",
+          "actions": [
+            {
+              "type": "submit",
+              "selector": "#formHost form[data-no='DOC-1001']"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "warehouse=WH-A&qty=12&sign=61878ad2b7c1f1f1",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "submit Hook 应打在容器 #formHost 上",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#formHost",
+            "attrPrefix": "cc11001100-jquery-submit-event-function"
+          }
+        },
+        {
+          "description": "动态表单自身不会有 Hook 标记（委托绑定在容器上）",
+          "actions": [],
+          "expectNoElementAttr": {
+            "selector": "#formHost form",
+            "attrPrefix": "cc11001100-jquery-submit-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "one-time-token",
+      "title": "一次性令牌靶场",
+      "difficulty": 2,
+      "order": 17,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/one-time-token/one-time-token.html",
+      "page": "one-time-token/one-time-token.html",
+      "summary": "优惠券领取用 .one('click') 绑定且领完主动 off——hook 0.4 既不标记 one，第二次点击也不会有请求，两个坑叠在一起。",
+      "goal": "找到 ott 的生成逻辑，并解释为什么第二次点击没有请求",
+      "skills": [
+        "one 一次性绑定",
+        "off 解绑",
+        "Hook 盲区"
+      ],
+      "hookExpectation": "blind",
+      "mock": [],
+      "steps": [
+        {
+          "description": "首次点击领取后，请求应带上正确的 ott",
+          "actions": [
+            {
+              "type": "type",
+              "selector": "#account",
+              "text": "alice"
+            },
+            {
+              "type": "click",
+              "selector": "#claimBtn"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "account=alice&ott=c3022d01e24859",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "hook 0.4 的盲区：one 绑定不会在按钮上留下 click 属性",
+          "actions": [],
+          "expectNoElementAttr": {
+            "selector": "#claimBtn",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        },
+        {
+          "description": "首次点击只应发出一次领取请求（之后事件已 off）",
+          "actions": [
+            {
+              "type": "type",
+              "selector": "#account",
+              "text": "alice"
+            },
+            {
+              "type": "click",
+              "selector": "#claimBtn"
+            },
+            {
+              "type": "click",
+              "selector": "#claimBtn"
+            },
+            {
+              "type": "click",
+              "selector": "#claimBtn"
+            }
+          ],
+          "expectRequestCount": {
+            "match": {
+              "urlContains": "ott=",
+              "method": "GET"
+            },
+            "exact": 1,
+            "waitMs": 400
+          }
+        }
+      ]
+    },
+    {
+      "slug": "keyup-debounce-sign",
+      "title": "防抖搜索签名靶场",
+      "difficulty": 2,
+      "order": 18,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/keyup-debounce-sign/keyup-debounce-sign.html",
+      "page": "keyup-debounce-sign/keyup-debounce-sign.html",
+      "summary": "序列号查询由 keyup 触发，外面套了 300ms 防抖。连续输入只会发一次请求，调试时容易误以为事件没触发。",
+      "goal": "还原 q 的生成逻辑，并说明防抖对调试的影响",
+      "skills": [
+        "keyup 事件",
+        "防抖 debounce",
+        "定时器断点"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "在序列号框输入 SN-8899 并等待防抖结束后，请求应带上正确的 q",
+          "actions": [
+            {
+              "type": "fill",
+              "selector": "#serial",
+              "text": "SN-8899"
+            },
+            {
+              "type": "press",
+              "selector": "#serial",
+              "key": "End"
+            },
+            {
+              "type": "wait",
+              "ms": 500
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "serial=SN-8899&q=f975de46c1e2",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "输入框上应标记 keyup，而不是 input 或 change",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#serial",
+            "attrPrefix": "cc11001100-jquery-keyup-event-function"
+          }
+        },
+        {
+          "description": "防抖期间连续按键只应产生一次请求",
+          "actions": [
+            {
+              "type": "fill",
+              "selector": "#serial",
+              "text": "SN-8899"
+            },
+            {
+              "type": "press",
+              "selector": "#serial",
+              "key": "End"
+            },
+            {
+              "type": "press",
+              "selector": "#serial",
+              "key": "End"
+            },
+            {
+              "type": "press",
+              "selector": "#serial",
+              "key": "End"
+            },
+            {
+              "type": "wait",
+              "ms": 600
+            }
+          ],
+          "expectRequestCount": {
+            "match": {
+              "urlContains": "q=",
+              "method": "GET"
+            },
+            "exact": 1,
+            "waitMs": 400
+          }
+        }
+      ]
+    },
+    {
+      "slug": "multi-space-event",
+      "title": "多事件共用盲区靶场",
+      "difficulty": 3,
+      "order": 19,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/multi-space-event/multi-space-event.html",
+      "page": "multi-space-event/multi-space-event.html",
+      "summary": "on('keydown blur', fn) 让回车和失焦共用同一回调，但 hook 只标记了第一个事件——第二个事件在属性面板上完全看不到，尽管它真的会发请求。",
+      "goal": "在 blur 分支被 Hook 漏掉的情况下，仍然还原 code 的算法",
+      "skills": [
+        "空格分隔多事件",
+        "同一回调复用",
+        "Hook 0.4 缓存缺陷"
+      ],
+      "hookExpectation": "blind",
+      "mock": [],
+      "steps": [
+        {
+          "description": "在工号框按回车触发 keydown 分支，请求应带上正确的 code",
+          "actions": [
+            {
+              "type": "press",
+              "selector": "#staffId",
+              "key": "Enter"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "staffId=alice&from=keydown&code=833a534c5696eb",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "首个事件 keydown 会被正常标记",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#staffId",
+            "attrPrefix": "cc11001100-jquery-keydown-event-function"
+          }
+        },
+        {
+          "description": "已知盲区：共用回调的第二个事件 blur 不会产生属性",
+          "actions": [],
+          "expectNoElementAttr": {
+            "selector": "#staffId",
+            "attrPrefix": "cc11001100-jquery-blur-event-function"
+          }
+        },
+        {
+          "description": "但失焦确实会发请求，说明逻辑照常执行，只是 Hook 没记录",
+          "actions": [
+            {
+              "type": "press",
+              "selector": "#staffId",
+              "key": "Tab"
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "from=blur&code=833a534c5696eb",
+            "method": "GET"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contextmenu-sign",
+      "title": "右键菜单签名靶场",
+      "difficulty": 2,
+      "order": 20,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/contextmenu-sign/contextmenu-sign.html",
+      "page": "contextmenu-sign/contextmenu-sign.html",
+      "summary": "在文件上右键才会上报 ctx 签名，左键点击只是高亮。contextmenu 被 preventDefault 拦下，系统菜单不会弹出，容易误判为没绑定。",
+      "goal": "还原 ctx 的算法，并说明为什么左键没有请求",
+      "skills": [
+        "contextmenu 事件",
+        "右键触发",
+        "preventDefault 干扰"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "在 R-2048 上右键，请求应带上正确的 ctx",
+          "actions": [
+            {
+              "type": "click",
+              "selector": ".file-item[data-id='R-2048']",
+              "options": {
+                "button": "right"
+              }
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "fileId=R-2048&ctx=7a546aefb111bd1b",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "文件元素上应标记 contextmenu（不是 click）",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": ".file-item[data-id='R-2048']",
+            "attrPrefix": "cc11001100-jquery-contextmenu-event-function"
+          }
+        },
+        {
+          "description": "左键点击不应产生请求（只有容器上的干扰 click）",
+          "actions": [
+            {
+              "type": "click",
+              "selector": ".file-item[data-id='R-2048']"
+            },
+            {
+              "type": "wait",
+              "ms": 300
+            }
+          ],
+          "expectNoRequest": {
+            "urlContains": "ctx=",
+            "method": "GET"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "blur-auto-validate",
+      "title": "失焦自动校验靶场",
+      "difficulty": 1,
+      "order": 21,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/blur-auto-validate/blur-auto-validate.html",
+      "page": "blur-auto-validate/blur-auto-validate.html",
+      "summary": "邮箱框失焦时自动校验并请求，页面没有任何按钮。昵称框绑的是 focus（获得焦点），是干扰项。",
+      "goal": "还原 h 的算法，并说明如何触发失焦",
+      "skills": [
+        "blur 失焦事件",
+        "无按钮交互",
+        "多元素同事件干扰"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "填写邮箱后失焦，请求应带上正确的 h",
+          "actions": [
+            {
+              "type": "fill",
+              "selector": "#email",
+              "text": "bob@goat.dev"
+            },
+            {
+              "type": "press",
+              "selector": "#email",
+              "key": "Tab"
+            },
+            {
+              "type": "wait",
+              "ms": 200
+            }
+          ],
+          "expectRequest": {
+            "method": "GET",
+            "urlContains": "verify",
+            "query": {
+              "email": "bob@goat.dev",
+              "h": "bc1b29dcccc6aa1d"
+            }
+          }
+        },
+        {
+          "description": "邮箱框应标记 blur",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#email",
+            "attrPrefix": "cc11001100-jquery-blur-event-function"
+          }
+        },
+        {
+          "description": "昵称框上的是 focus 而非 blur，说明它不参与失焦校验",
+          "actions": [],
+          "expectNoElementAttr": {
+            "selector": "#nick",
+            "attrPrefix": "cc11001100-jquery-blur-event-function"
+          }
+        },
+        {
+          "description": "昵称框确实绑定了 focus",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#nick",
+            "attrPrefix": "cc11001100-jquery-focus-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "json-body-sign",
+      "title": "JSON 请求体签名靶场",
+      "difficulty": 2,
+      "order": 22,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/json-body-sign/json-body-sign.html",
+      "page": "json-body-sign/json-body-sign.html",
+      "summary": "请求体是 JSON，sign 是对 JSON.stringify 后的字符串做哈希。字段顺序和数字类型都会影响结果，手拼对象很容易复现失败。",
+      "goal": "还原 sign 与 JSON 序列化字符串的精确对应关系",
+      "skills": [
+        "JSON 请求体",
+        "contentType",
+        "序列化顺序"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "提交订单后，JSON body 应带上正确的 sign",
+          "actions": [
+            {
+              "type": "click",
+              "selector": "#orderBtn"
+            }
+          ],
+          "expectRequest": {
+            "method": "POST",
+            "urlContains": "verify",
+            "bodyContains": "\"sign\":\"8899d6bbf1bf4808\""
+          }
+        },
+        {
+          "description": "body 必须是合法 JSON 且包含业务字段",
+          "actions": [
+            {
+              "type": "click",
+              "selector": "#orderBtn"
+            }
+          ],
+          "expectEvaluate": {
+            "expression": "(() => { const p = JSON.parse(document.querySelector('#jsonStatus').textContent.replace('提交订单：', '')); return typeof p.user === 'string' && typeof p.qty === 'number' && typeof p.sign === 'string'; })()",
+            "equals": true
+          }
+        },
+        {
+          "description": "按钮上应标记 click",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#orderBtn",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hover-preview-sign",
+      "title": "悬停预览签名靶场",
+      "difficulty": 1,
+      "order": 23,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/hover-preview-sign/hover-preview-sign.html",
+      "page": "hover-preview-sign/hover-preview-sign.html",
+      "summary": "鼠标进入商品卡片就发预览请求，完全不需要点击。mouseenter 是很多人排查时会漏掉的触发点。",
+      "goal": "还原 pv 的算法，并说明如何用非点击方式触发",
+      "skills": [
+        "mouseenter 悬停",
+        "无点击触发",
+        "鼠标位置"
+      ],
+      "hookExpectation": "marked",
+      "mock": [],
+      "steps": [
+        {
+          "description": "鼠标移入 SKU-9 卡片后，请求应带上正确的 pv",
+          "actions": [
+            {
+              "type": "hover",
+              "selector": ".product-card[data-sku='SKU-9']"
+            },
+            {
+              "type": "wait",
+              "ms": 200
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "sku=SKU-9&pv=f2d9339bb2a62f",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "卡片上应标记 mouseenter",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": ".product-card[data-sku='SKU-9']",
+            "attrPrefix": "cc11001100-jquery-mouseenter-event-function"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "custom-event-sign",
+      "title": "自定义事件签名靶场",
+      "difficulty": 3,
+      "order": 24,
+      "onlineUrl": "https://jsrei.github.io/jQuery-hook-goat/custom-event-sign/custom-event-sign.html",
+      "page": "custom-event-sign/custom-event-sign.html",
+      "summary": "按钮点击只抛出 app:submit 自定义事件，签名在 $(document) 上的同名监听里。document 不是元素节点，hook 无法写属性，只会留下全局变量。",
+      "goal": "还原 sig 的算法，并说明 document 级监听为什么在元素上看不到",
+      "skills": [
+        "自定义事件",
+        "document 级监听盲区",
+        "全局变量排查"
+      ],
+      "hookExpectation": "blind",
+      "mock": [],
+      "steps": [
+        {
+          "description": "点击提交后，自定义事件监听应发出带正确 sig 的请求",
+          "actions": [
+            {
+              "type": "click",
+              "selector": "#submitBtn"
+            },
+            {
+              "type": "wait",
+              "ms": 200
+            }
+          ],
+          "expectRequest": {
+            "urlContains": "serial=SN-42&sig=80096fc3b9554a4c",
+            "method": "GET"
+          }
+        },
+        {
+          "description": "按钮上只有普通 click 标记，真正签名不在它里面",
+          "actions": [],
+          "expectElementAttr": {
+            "selector": "#submitBtn",
+            "attrPrefix": "cc11001100-jquery-click-event-function"
+          }
+        },
+        {
+          "description": "已知盲区：$(document) 不是元素节点，html/body 上都不会出现自定义事件属性",
+          "actions": [],
+          "expectNoElementAttr": {
+            "selector": "html",
+            "attrPrefix": "cc11001100-jquery-appsubmit-event-function"
+          }
+        },
+        {
+          "description": "替代线索：hook 仍把回调存进了全局变量 cc11001100__appsubmit__*（冒号被剥离）",
+          "actions": [],
+          "expectEvaluate": {
+            "expression": "Object.keys(window).some(k => k.startsWith('cc11001100__appsubmit') && typeof window[k] === 'function')",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

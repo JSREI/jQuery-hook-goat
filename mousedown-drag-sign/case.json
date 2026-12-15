@@ -1,0 +1,51 @@
+{
+  "slug": "mousedown-drag-sign",
+  "title": "拖拽排序签名靶场",
+  "order": 10,
+  "difficulty": 2,
+  "summary": "按住卡片开始拖拽时上报 dragTok，触发点是 mousedown，且令牌混入了鼠标坐标——静态看代码猜不出值，必须进回调观察。",
+  "goal": "还原 dragTok 的生成逻辑，并说明鼠标坐标如何参与计算",
+  "skills": [
+    "mousedown 事件",
+    "事件对象取值",
+    "委托 click 干扰项"
+  ],
+  "verify": [
+    {
+      "description": "在卡片 drag-7 上按下鼠标，请求应带上 dragTok 和实际鼠标纵坐标",
+      "actions": [
+        {
+          "type": "mouseDown",
+          "selector": ".drag-item[data-id='drag-7']"
+        },
+        {
+          "type": "wait",
+          "ms": 200
+        },
+        {
+          "type": "mouseUp"
+        }
+      ],
+      "expectRequest": {
+        "urlRegex": "id=drag-7&y=\\d+&dragTok=[0-9a-f]{20}",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "卡片上应留下 mousedown 的 hook 标记（而不是 click）",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": ".drag-item[data-id='drag-7']",
+        "attrPrefix": "cc11001100-jquery-mousedown-event-function"
+      }
+    },
+    {
+      "description": "容器上的 click 委托是干扰项，标记在容器而不是卡片",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#dragList",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    }
+  ]
+}

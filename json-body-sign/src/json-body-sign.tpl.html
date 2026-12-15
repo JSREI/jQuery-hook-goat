@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON 请求体签名靶场</title>
+    <link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+    <header class="case-header">
+        <h1>JSON 请求体签名靶场</h1>
+        <span class="case-badge">难度 ★★ · contentType JSON</span>
+    </header>
+    <main class="case-main">
+        <div class="case-card">
+            <h2>下单接口</h2>
+            <p style="font-size:13px;color:#68788c;margin:0 0 14px;">
+                下单请求体是 JSON，除了业务字段还有一个 <code>sign</code>。目标：还原 sign 与 JSON 字符串的关系。
+            </p>
+            <div class="case-field">
+                <label for="user">下单人</label>
+                <input type="text" id="user" value="alice">
+            </div>
+            <div class="case-field">
+                <label for="qty">数量</label>
+                <input type="number" id="qty" value="3">
+            </div>
+            <button type="button" id="orderBtn" class="case-btn">提交订单</button>
+            <div id="jsonStatus" class="case-status"></div>
+        </div>
+    </main>
+    <footer class="case-footer">
+        搞不定？<a href="../README.md" target="_blank">点此查看图文解说</a> ·
+        <a href="../../index.html">返回靶场目录</a>
+    </footer>
+    <script src="../../assets/libs/jquery-3.5.1.min.js"></script>
+    <script src="../../assets/libs/crypto-js-4.1.1.min.js"></script>
+    <script>
+{{LOGIC_BEFORE}}
+
+{{LOGIC}}
+
+{{LOGIC_AFTER}}
+    </script>
+</body>
+</html>

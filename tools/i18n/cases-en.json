@@ -1,0 +1,122 @@
+{
+  "form-submit-sign": {
+    "title": "Form Submit Signature",
+    "goal": "Recover how the hidden `sign` parameter is generated",
+    "skills": ["jQuery event triage", "hidden parameters", "dynamic hooking"]
+  },
+  "keyboard-shortcut": {
+    "title": "Keyboard Shortcut Login",
+    "goal": "Work out how the `digest` parameter is computed when Enter is pressed",
+    "skills": ["keydown events", "non-click triggers", "attribute inspection"]
+  },
+  "delegated-event": {
+    "title": "Delegated Event Signature",
+    "goal": "Recover the `token` logic behind list-item clicks",
+    "skills": ["event delegation", "delegate / on(selector)", "parent container lookup"]
+  },
+  "namespaced-event": {
+    "title": "Namespaced Event Signature",
+    "goal": "Recover the `sign` algorithm and explain the two click attributes",
+    "skills": ["event namespaces", "event.namespace", "multiple handlers"]
+  },
+  "ajax-signature": {
+    "title": "Global Ajax Header Signature",
+    "goal": "Recover how the `X-Sign` request header is produced",
+    "skills": ["$.ajaxSetup", "beforeSend", "request header signing"]
+  },
+  "object-form-event": {
+    "title": "Object-Form Binding Blind Spot",
+    "goal": "Find the `check` logic even though the hook marks nothing",
+    "skills": ["on({...}) binding", "hook blind spot", "breakpoints & source search"]
+  },
+  "aes-decrypt": {
+    "title": "Response Decryption",
+    "goal": "Recover the AES key/IV and decrypt the October 1 row amount",
+    "skills": ["ajax success callback", "AES-CBC decryption", "key/IV discovery"]
+  },
+  "change-event-sign": {
+    "title": "Select Change Signature",
+    "goal": "Recover `tok`, which also mixes in the transfer quantity",
+    "skills": ["change events", "form controls", "decoy handlers"]
+  },
+  "input-value-sign": {
+    "title": "Live Input Signature",
+    "goal": "Recover `fp` and explain why it depends on the password field",
+    "skills": ["input events", "live pre-check", "cross-field reads"]
+  },
+  "mousedown-drag-sign": {
+    "title": "Drag Signature",
+    "goal": "Recover `dragTok` and how the pointer Y coordinate participates",
+    "skills": ["mousedown events", "event object values", "delegated click decoys"]
+  },
+  "dblclick-verify": {
+    "title": "Double-click Confirmation",
+    "goal": "Recover `conf` and explain why a single click sends nothing",
+    "skills": ["dblclick events", "click decoys", "shorthand methods"]
+  },
+  "native-listener-sign": {
+    "title": "Native Listener Blind Spot",
+    "goal": "Find the real source of `sig` when the hook points the wrong way",
+    "skills": ["addEventListener", "hook coverage limits", "listener panel / XHR breakpoints"]
+  },
+  "each-collect-sign": {
+    "title": "Batch Selection Signature",
+    "goal": "Recover the aggregate string format and the `sum` algorithm",
+    "skills": ["each iteration", "data-flow tracing", ":checked selector"]
+  },
+  "global-ajax-sign": {
+    "title": "Global Ajax Body Signature",
+    "goal": "Find where `sign` is injected and how it is computed",
+    "skills": ["$.ajaxPrefilter", "global request interception", "call-stack tracing"]
+  },
+  "trigger-chain-sign": {
+    "title": "Trigger Chain Signature",
+    "goal": "Recover `chain` and which button actually sends the request",
+    "skills": ["trigger forwarding", "hidden buttons", "callback chains"]
+  },
+  "submit-delegate-sign": {
+    "title": "Delegated Submit Signature",
+    "goal": "Recover `sign` and explain why the form has no event attribute",
+    "skills": ["submit delegation", "dynamic forms", "container-level hooking"]
+  },
+  "one-time-token": {
+    "title": "One-time Token",
+    "goal": "Find `ott` and explain why a second click sends nothing",
+    "skills": ["one-time binding", "off unbinding", "hook blind spot"]
+  },
+  "keyup-debounce-sign": {
+    "title": "Debounced Search Signature",
+    "goal": "Recover `q` and explain how the debounce affects debugging",
+    "skills": ["keyup events", "debounce", "timer breakpoints"]
+  },
+  "multi-space-event": {
+    "title": "Shared Handler Blind Spot",
+    "goal": "Recover `code` even though the blur branch is never marked",
+    "skills": ["space-separated events", "shared callbacks", "Hook 0.4 cache defect"]
+  },
+  "contextmenu-sign": {
+    "title": "Context Menu Signature",
+    "goal": "Recover `ctx` and explain why a left click sends nothing",
+    "skills": ["contextmenu events", "right-click trigger", "preventDefault decoy"]
+  },
+  "blur-auto-validate": {
+    "title": "Blur Auto-validation",
+    "goal": "Recover `h` and explain how to trigger blur",
+    "skills": ["blur events", "button-less interaction", "multi-element decoys"]
+  },
+  "json-body-sign": {
+    "title": "JSON Body Signature",
+    "goal": "Recover the exact link between `sign` and the JSON string",
+    "skills": ["JSON body", "contentType", "serialization order"]
+  },
+  "hover-preview-sign": {
+    "title": "Hover Preview Signature",
+    "goal": "Recover `pv` and explain the click-free trigger",
+    "skills": ["mouseenter hover", "click-free triggers", "pointer position"]
+  },
+  "custom-event-sign": {
+    "title": "Custom Event Signature",
+    "goal": "Recover `sig` and explain the document-level listen chain",
+    "skills": ["custom events", "document-level blind spot", "global-variable lookup"]
+  }
+}

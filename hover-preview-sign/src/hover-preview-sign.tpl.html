@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悬停预览签名靶场</title>
+    <link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+    <header class="case-header">
+        <h1>悬停预览签名靶场</h1>
+        <span class="case-badge">难度 ★ · mouseenter</span>
+    </header>
+    <main class="case-main">
+        <div class="case-card">
+            <h2>商品快速预览</h2>
+            <p style="font-size:13px;color:#68788c;margin:0 0 14px;">
+                鼠标悬停在商品卡片上会请求预览，参数里带一个 <code>pv</code>。不用点击。
+            </p>
+            <div id="productList">
+                <div class="product-card" data-sku="SKU-9">机械键盘 · SKU-9</div>
+                <div class="product-card" data-sku="SKU-14">人体工学椅 · SKU-14</div>
+            </div>
+            <div id="hoverStatus" class="case-status"></div>
+            <style>
+                .product-card { padding: 14px; margin-bottom: 8px; border: 1px solid #d5dde8; border-radius: 4px; background: #f9fbfd; font-size: 14px; cursor: default; }
+                .product-card:hover { background: #e8f0fe; }
+            </style>
+        </div>
+    </main>
+    <footer class="case-footer">
+        搞不定？<a href="../README.md" target="_blank">点此查看图文解说</a> ·
+        <a href="../../index.html">返回靶场目录</a>
+    </footer>
+    <script src="../../assets/libs/jquery-3.5.1.min.js"></script>
+    <script src="../../assets/libs/crypto-js-4.1.1.min.js"></script>
+    <script>
+{{LOGIC_BEFORE}}
+
+{{LOGIC}}
+
+{{LOGIC_AFTER}}
+    </script>
+</body>
+</html>

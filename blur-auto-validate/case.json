@@ -1,0 +1,66 @@
+{
+  "slug": "blur-auto-validate",
+  "title": "失焦自动校验靶场",
+  "order": 21,
+  "difficulty": 1,
+  "summary": "邮箱框失焦时自动校验并请求，页面没有任何按钮。昵称框绑的是 focus（获得焦点），是干扰项。",
+  "goal": "还原 h 的算法，并说明如何触发失焦",
+  "skills": [
+    "blur 失焦事件",
+    "无按钮交互",
+    "多元素同事件干扰"
+  ],
+  "verify": [
+    {
+      "description": "填写邮箱后失焦，请求应带上正确的 h",
+      "actions": [
+        {
+          "type": "fill",
+          "selector": "#email",
+          "text": "bob@goat.dev"
+        },
+        {
+          "type": "press",
+          "selector": "#email",
+          "key": "Tab"
+        },
+        {
+          "type": "wait",
+          "ms": 200
+        }
+      ],
+      "expectRequest": {
+        "method": "GET",
+        "urlContains": "verify",
+        "query": {
+          "email": "bob@goat.dev",
+          "h": "bc1b29dcccc6aa1d"
+        }
+      }
+    },
+    {
+      "description": "邮箱框应标记 blur",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#email",
+        "attrPrefix": "cc11001100-jquery-blur-event-function"
+      }
+    },
+    {
+      "description": "昵称框上的是 focus 而非 blur，说明它不参与失焦校验",
+      "actions": [],
+      "expectNoElementAttr": {
+        "selector": "#nick",
+        "attrPrefix": "cc11001100-jquery-blur-event-function"
+      }
+    },
+    {
+      "description": "昵称框确实绑定了 focus",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#nick",
+        "attrPrefix": "cc11001100-jquery-focus-event-function"
+      }
+    }
+  ]
+}

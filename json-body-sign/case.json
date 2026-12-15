@@ -1,0 +1,50 @@
+{
+  "slug": "json-body-sign",
+  "title": "JSON 请求体签名靶场",
+  "order": 22,
+  "difficulty": 2,
+  "summary": "请求体是 JSON，sign 是对 JSON.stringify 后的字符串做哈希。字段顺序和数字类型都会影响结果，手拼对象很容易复现失败。",
+  "goal": "还原 sign 与 JSON 序列化字符串的精确对应关系",
+  "skills": [
+    "JSON 请求体",
+    "contentType",
+    "序列化顺序"
+  ],
+  "verify": [
+    {
+      "description": "提交订单后，JSON body 应带上正确的 sign",
+      "actions": [
+        {
+          "type": "click",
+          "selector": "#orderBtn"
+        }
+      ],
+      "expectRequest": {
+        "method": "POST",
+        "urlContains": "verify",
+        "bodyContains": "\"sign\":\"8899d6bbf1bf4808\""
+      }
+    },
+    {
+      "description": "body 必须是合法 JSON 且包含业务字段",
+      "actions": [
+        {
+          "type": "click",
+          "selector": "#orderBtn"
+        }
+      ],
+      "expectEvaluate": {
+        "expression": "(() => { const p = JSON.parse(document.querySelector('#jsonStatus').textContent.replace('提交订单：', '')); return typeof p.user === 'string' && typeof p.qty === 'number' && typeof p.sign === 'string'; })()",
+        "equals": true
+      }
+    },
+    {
+      "description": "按钮上应标记 click",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#orderBtn",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    }
+  ]
+}

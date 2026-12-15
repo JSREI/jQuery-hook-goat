@@ -1,0 +1,66 @@
+{
+  "slug": "aes-decrypt",
+  "title": "响应解密靶场",
+  "order": 7,
+  "difficulty": 2,
+  "summary": "接口返回的是一串密文，页面却能正常渲染报表——解密发生在 ajax 成功回调里，而回调里找不到明文。",
+  "goal": "还原解密算法、密钥与 IV，并解出 10 月 1 日那一行的金额",
+  "skills": [
+    "ajax success 回调",
+    "AES-CBC 解密",
+    "密钥/IV 定位"
+  ],
+  "verify": [
+    {
+      "description": "页面应能在点击“加载报表”后渲染出解密后的三行数据",
+      "actions": [
+        {
+          "type": "click",
+          "selector": "#loadBtn"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        }
+      ],
+      "expectEvaluate": {
+        "equals": 3,
+        "expression": "document.querySelectorAll('#reportBody tr').length"
+      }
+    },
+    {
+      "description": "第一行金额应为 12800（说明解密算法可复现）",
+      "actions": [
+        {
+          "type": "click",
+          "selector": "#loadBtn"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        }
+      ],
+      "expectEvaluate": {
+        "equals": "12800",
+        "expression": "document.querySelector('#reportBody tr td:nth-child(2)').textContent.trim()"
+      }
+    },
+    {
+      "description": "解密调用链入口应在 #loadBtn 的 click 回调上",
+      "actions": [
+        {
+          "type": "click",
+          "selector": "#loadBtn"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        }
+      ],
+      "expectElementAttr": {
+        "selector": "#loadBtn",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    }
+  ]
+}

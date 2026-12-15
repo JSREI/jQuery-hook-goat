@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+
+      - name: Install tooling
+        working-directory: tools
+        run: npm ci
+
+      - name: Install Chrome
+        id: chrome
+        working-directory: tools
+        run: |
+          npx @puppeteer/browsers install chrome@stable --path /opt/chrome
+          CHROME_BIN=$(find /opt/chrome -name chrome -type f | head -1)
+          echo "path=$CHROME_BIN" >> "$GITHUB_OUTPUT"
+          "$CHROME_BIN" --version
+
+      - name: case.json lint and generated files are up to date
+        working-directory: tools
+        run: |
+          node verify.mjs --lint --json --report reports/lint.json > /dev/null
+          node build.mjs --check
+          node export-index.mjs --check
+          node coverage-matrix.mjs --check
+
+      - name: Hook probe (assert hook behaviour itself)
+        working-directory: tools
+        run: node probe-hook.mjs
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.path }}
+
+      - name: Run challenge verification
+        working-directory: tools
+        run: node verify.mjs --lint --report reports/verify-report.json
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.path }}
+
+      - name: Upload verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-report
+          path: tools/reports/*.json
+          if-no-files-found: ignore
+
+      - name: Upload screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-failure-screenshots
+          path: /tmp/*.png
+          if-no-files-found: ignore

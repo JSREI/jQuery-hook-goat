@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>对象式绑定盲区靶场</title>
+    <link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+    <header class="case-header">
+        <h1>对象式绑定盲区靶场</h1>
+        <span class="case-badge">难度 ★★★ · Hook 盲区</span>
+    </header>
+    <main class="case-main">
+        <div class="case-card">
+            <h2>创建订单</h2>
+            <p style="font-size:13px;color:#68788c;margin:0 0 14px;">
+                直接提交表单，观察 URL 里的 <code>check</code> 参数。如果 hook 在这个表单上没有留下任何属性，说明遇到了它的盲区。
+            </p>
+            <form id="orderForm" action="verify" method="get">
+                <div class="case-field">
+                    <label for="pid">商品编号</label>
+                    <input type="text" id="pid" value="ITEM-7788" readonly>
+                </div>
+                <div class="case-field">
+                    <label for="qty">数量</label>
+                    <input type="text" id="qty" value="12">
+                </div>
+                <button type="submit" class="case-btn">提交订单</button>
+            </form>
+            <div class="case-status" id="orderStatus"></div>
+        </div>
+    </main>
+    <footer class="case-footer">
+        搞不定？<a href="../README.md" target="_blank">点此查看图文解说</a> ·
+        <a href="../../index.html">返回靶场目录</a>
+    </footer>
+    <script src="../../assets/libs/jquery-3.5.1.min.js"></script>
+    <script src="../../assets/libs/crypto-js-4.1.1.min.js"></script>
+    <script>
+{{LOGIC_BEFORE}}
+
+{{LOGIC}}
+
+{{LOGIC_AFTER}}
+    </script>
+</body>
+</html>

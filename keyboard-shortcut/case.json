@@ -1,0 +1,48 @@
+{
+  "slug": "keyboard-shortcut",
+  "title": "键盘快捷键登录靶场",
+  "difficulty": 1,
+  "summary": "看不到登录按钮时，试着在密码框里按回车——请求的触发点是 keydown，而不是 click。",
+  "goal": "找出在密码框按回车后发送的 digest 参数的计算方式",
+  "skills": [
+    "keydown 事件",
+    "非 click 触发点",
+    "事件属性排查"
+  ],
+  "noiseBlocks": 400,
+  "verify": [
+    {
+      "description": "在用户名输入 alice、密码输入 goat2024 后按回车，请求体应带正确的 digest",
+      "actions": [
+        {
+          "type": "type",
+          "selector": "#username",
+          "text": "alice"
+        },
+        {
+          "type": "type",
+          "selector": "#password",
+          "text": "goat2024"
+        },
+        {
+          "type": "press",
+          "key": "Enter"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "verify",
+        "method": "POST",
+        "bodyContains": "\"digest\":\"9582c46a47554236c6552682\""
+      }
+    },
+    {
+      "description": "Hook 应把事件标记为 keydown（而不是 click）",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#password",
+        "attrPrefix": "cc11001100-jquery-keydown-event-function"
+      }
+    }
+  ],
+  "order": 2
+}

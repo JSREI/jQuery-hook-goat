@@ -1,0 +1,56 @@
+{
+  "slug": "contextmenu-sign",
+  "title": "右键菜单签名靶场",
+  "order": 20,
+  "difficulty": 2,
+  "summary": "在文件上右键才会上报 ctx 签名，左键点击只是高亮。contextmenu 被 preventDefault 拦下，系统菜单不会弹出，容易误判为没绑定。",
+  "goal": "还原 ctx 的算法，并说明为什么左键没有请求",
+  "skills": [
+    "contextmenu 事件",
+    "右键触发",
+    "preventDefault 干扰"
+  ],
+  "verify": [
+    {
+      "description": "在 R-2048 上右键，请求应带上正确的 ctx",
+      "actions": [
+        {
+          "type": "click",
+          "selector": ".file-item[data-id='R-2048']",
+          "options": {
+            "button": "right"
+          }
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "fileId=R-2048&ctx=7a546aefb111bd1b",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "文件元素上应标记 contextmenu（不是 click）",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": ".file-item[data-id='R-2048']",
+        "attrPrefix": "cc11001100-jquery-contextmenu-event-function"
+      }
+    },
+    {
+      "description": "左键点击不应产生请求（只有容器上的干扰 click）",
+      "actions": [
+        {
+          "type": "click",
+          "selector": ".file-item[data-id='R-2048']"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        }
+      ],
+      "expectNoRequest": {
+        "urlContains": "ctx=",
+        "method": "GET"
+      }
+    }
+  ]
+}

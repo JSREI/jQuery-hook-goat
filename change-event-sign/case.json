@@ -1,0 +1,77 @@
+{
+  "slug": "change-event-sign",
+  "title": "下拉选项变更签名靶场",
+  "order": 8,
+  "difficulty": 1,
+  "summary": "选择仓库下拉项时自动发出预览请求，参数里的 tok 由 change 回调生成——同一下拉框上还挂着一个无关的 mousedown 事件。",
+  "goal": "还原 tok 的生成逻辑（注意它混入了调拨数量）",
+  "skills": [
+    "change 事件",
+    "表单控件事件",
+    "干扰事件排除"
+  ],
+  "verify": [
+    {
+      "description": "把仓库切换到 WH-B 后，请求应带上正确的 tok",
+      "actions": [
+        {
+          "type": "selectOption",
+          "selector": "#warehouse",
+          "value": "WH-B"
+        },
+        {
+          "type": "wait",
+          "ms": 200
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "warehouse=WH-B&qty=24&tok=2d2bf86e67ba",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "真实入口应标记在 #warehouse 的 change 属性上",
+      "actions": [
+        {
+          "type": "selectOption",
+          "selector": "#warehouse",
+          "value": "WH-B"
+        },
+        {
+          "type": "wait",
+          "ms": 200
+        }
+      ],
+      "expectElementAttr": {
+        "selector": "#warehouse",
+        "attrPrefix": "cc11001100-jquery-change-event-function"
+      }
+    },
+    {
+      "description": "同一下拉框上的 mousedown 只是干扰项，不应出现加密相关的标记",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#warehouse",
+        "attrPrefix": "cc11001100-jquery-mousedown-event-function"
+      }
+    },
+    {
+      "description": "页面状态应展示校验码，说明本地算法可复现",
+      "actions": [
+        {
+          "type": "selectOption",
+          "selector": "#warehouse",
+          "value": "WH-B"
+        },
+        {
+          "type": "wait",
+          "ms": 200
+        }
+      ],
+      "expectEvaluate": {
+        "expression": "document.querySelector('#previewBox').textContent.trim()",
+        "equals": "调拨校验码 tok=2d2bf86e67ba"
+      }
+    }
+  ]
+}

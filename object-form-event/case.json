@@ -1,0 +1,38 @@
+{
+  "slug": "object-form-event",
+  "title": "对象式绑定盲区靶场",
+  "hookExpectation": "blind",
+  "difficulty": 3,
+  "summary": "下单逻辑用 $('#form').on({ submit: handler }) 的对象式写法绑定。jQuery Hook 0.4 对对象式 on 存在盲区——这正是本靶场要暴露的问题。",
+  "goal": "在 hook 没有直接标记的情况下，仍然找到签名参数的计算位置",
+  "skills": [
+    "on 对象式绑定",
+    "Hook 盲区",
+    "$.fn.one",
+    "断点与源码搜索"
+  ],
+  "noiseBlocks": 520,
+  "verify": [
+    {
+      "description": "提交订单表单后，请求参数应带正确的 check 值",
+      "actions": [
+        {
+          "type": "submit",
+          "selector": "#orderForm"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "pid=ITEM-7788&qty=12&check=970282039F8AAEB5"
+      }
+    },
+    {
+      "description": "hook 0.4 的已知盲区：对象式 on 不会在表单上留下属性",
+      "actions": [],
+      "expectNoElementAttr": {
+        "selector": "#orderForm",
+        "attrPrefix": "cc11001100-jquery-submit-event-function"
+      }
+    }
+  ],
+  "order": 6
+}

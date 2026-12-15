@@ -1,0 +1,37 @@
+{
+  "slug": "delegated-event",
+  "title": "委托事件签名靶场",
+  "difficulty": 2,
+  "summary": "点击列表项时请求会带上一个 token 参数，但按钮上没有任何事件属性——因为事件是委托绑定在父容器上的。",
+  "goal": "找出列表项点击后 token 参数的加密逻辑",
+  "skills": [
+    "事件委托",
+    "delegate",
+    "on(selector)",
+    "父容器排查"
+  ],
+  "noiseBlocks": 430,
+  "verify": [
+    {
+      "description": "点击编号为 C3072 的列表项后，请求中应带上正确的 token",
+      "actions": [
+        {
+          "type": "click",
+          "selector": "#itemList .item-btn[data-code='C3072']"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "code=C3072&token=59e1ebe006c1c0a1b824"
+      }
+    },
+    {
+      "description": "Hook 标记应打在容器 #itemList 上（因为使用了事件委托）",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#itemList",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    }
+  ],
+  "order": 3
+}

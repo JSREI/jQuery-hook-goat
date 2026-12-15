@@ -1,0 +1,56 @@
+{
+  "slug": "input-value-sign",
+  "title": "输入框实时签名靶场",
+  "order": 9,
+  "difficulty": 1,
+  "summary": "输入用户名时就实时发出预检请求，参数里的 fp 指纹是由 input 回调生成的，而且偷偷把密码也拼了进去。",
+  "goal": "还原 fp 的计算方式，并说明它为什么依赖密码框的值",
+  "skills": [
+    "input 事件",
+    "实时预检",
+    "取相邻输入框的值"
+  ],
+  "verify": [
+    {
+      "description": "在用户名框输入 alice 后，请求应带上正确的 fp",
+      "actions": [
+        {
+          "type": "type",
+          "selector": "#password",
+          "text": "goat2024"
+        },
+        {
+          "type": "type",
+          "selector": "#username",
+          "text": "alice"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "username=alice&fp=9582c46a47554236",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "真实入口应标记在 #username 的 input 属性上",
+      "actions": [
+        {
+          "type": "type",
+          "selector": "#username",
+          "text": "alice"
+        }
+      ],
+      "expectElementAttr": {
+        "selector": "#username",
+        "attrPrefix": "cc11001100-jquery-input-event-function"
+      }
+    },
+    {
+      "description": "密码框的 input 只是干扰项，但也确实被绑定了",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#password",
+        "attrPrefix": "cc11001100-jquery-input-event-function"
+      }
+    }
+  ]
+}
