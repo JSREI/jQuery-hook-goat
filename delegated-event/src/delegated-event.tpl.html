@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>委托事件签名靶场</title>
+    <link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+    <header class="case-header">
+        <h1>委托事件签名靶场</h1>
+        <span class="case-badge">难度 ★★ · 事件委托</span>
+    </header>
+    <main class="case-main">
+        <div class="case-card">
+            <h2>待处理记录</h2>
+            <p style="font-size:13px;color:#68788c;margin:0 0 14px;">
+                点击任意一行的“校验”按钮，观察 Network 面板里发出的请求。目标：弄明白 <code>token</code> 参数怎么来的。
+            </p>
+            <div id="itemList">
+                <div class="item-row"><span class="item-code">C3072</span><span class="item-name">采购单核对</span><button type="button" class="item-btn" data-code="C3072">校验</button></div>
+                <div class="item-row"><span class="item-code">C4059</span><span class="item-name">库存盘点</span><button type="button" class="item-btn" data-code="C4059">校验</button></div>
+                <div class="item-row"><span class="item-code">C5124</span><span class="item-name">结算复核</span><button type="button" class="item-btn" data-code="C5124">校验</button></div>
+                <div class="item-row"><span class="item-code">C6300</span><span class="item-name">退款审批</span><button type="button" class="item-btn" data-code="C6300">校验</button></div>
+            </div>
+            <div id="listStatus" class="case-status"></div>
+        </div>
+        <style>
+            .item-row { display: flex; align-items: center; gap: 14px; padding: 11px 14px; border: 1px solid #d5dde8; border-radius: 4px; margin-bottom: 8px; background: #f9fbfd; }
+            .item-code { font-family: Consolas, monospace; font-size: 13px; color: #2d6cdf; width: 74px; }
+            .item-name { flex: 1; font-size: 14px; }
+            .item-btn { padding: 6px 16px; border: 1px solid #2d6cdf; background: #fff; color: #2d6cdf; border-radius: 3px; cursor: pointer; font-size: 13px; }
+            .item-btn:hover { background: #2d6cdf; color: #fff; }
+            .item-btn.loading { opacity: 0.6; }
+        </style>
+    </main>
+    <footer class="case-footer">
+        搞不定？<a href="../README.md" target="_blank">点此查看图文解说</a> ·
+        <a href="../../index.html">返回靶场目录</a>
+    </footer>
+    <script src="../../assets/libs/jquery-3.5.1.min.js"></script>
+    <script src="../../assets/libs/crypto-js-4.1.1.min.js"></script>
+    <script>
+{{LOGIC_BEFORE}}
+
+{{LOGIC}}
+
+{{LOGIC_AFTER}}
+    </script>
+</body>
+</html>

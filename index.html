@@ -25,8 +25,10 @@
         <div class="nav-left">
             <span class="logo-text">jQuery Hook Goat</span>
             <div class="nav-menu">
-                <a href="#section1" class="nav-menu-item">靶场目录</a>
+                <a href="#section1" class="nav-menu-item active">靶场目录</a>
+                <a href="WRITEUPS.md" class="nav-menu-item" target="_blank">Writeups</a>
                 <a href="#section2" class="nav-menu-item">加入社区</a>
+                <a href="README_en.md" class="nav-menu-item" target="_blank">English</a>
             </div>
         </div>
         <div class="nav-right">
@@ -47,34 +49,368 @@
 
     <!-- 页面导航点 -->
     <div class="page-nav">
-        <a href="#section1" class="active"></a>
-        <a href="#section2"></a>
+        <a href="#section1" class="active" title="靶场目录"></a>
+        <a href="#section2" title="加入社区"></a>
     </div>
 
     <!-- 第一屏：靶场目录 -->
     <div id="section1" class="section">
         <div class="content-wrapper">
             <h2 class="hero-title">靶场目录</h2>
-            <p class="hero-subtitle">点击下方链接进入具体的靶场详情页。</p>
-            <div class="feature-card">
-                <ul style="list-style: none; padding: 1rem 0;">
-                    <li>
-                        <a href="form-submit-sign/form-submit-sign.html" class="gradient-btn" target="_blank">
-                            <i class="fas fa-rocket"></i>
-                            jQuery 提交表单加密参数靶场
-                        </a>
-                    </li>
-                    <!-- 可以在这里添加更多靶场 -->
-                </ul>
+            <p class="hero-subtitle">
+                从基础事件定位到 Hook 盲区兜底，按难度循序渐进。
+                <br>每个靶场都配有图文 Writeup，建议先自己做，卡住了再看。
+            </p>
+
+            <div class="case-grid">
+            <!-- CASE_GRID_START -->
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">01</span>
+                        <span class="case-difficulty" title="难度 ★">★</span>
+                    </div>
+                    <h3>表单提交加密参数</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> jQuery 事件定位 · 隐藏参数</p>
+                    <p class="case-tile-summary">表单提交时凭空多出一个 sign 参数，找出它的生成逻辑。</p>
+                    <div class="case-tile-actions">
+                        <a href="form-submit-sign/form-submit-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="form-submit-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">02</span>
+                        <span class="case-difficulty" title="难度 ★">★</span>
+                    </div>
+                    <h3>键盘快捷键登录</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> keydown 事件 · 非 click 触发点</p>
+                    <p class="case-tile-summary">看不到登录按钮时，试着在密码框里按回车——请求的触发点是 keydown，而不是 click。</p>
+                    <div class="case-tile-actions">
+                        <a href="keyboard-shortcut/keyboard-shortcut.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="keyboard-shortcut/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">03</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>委托事件签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> 事件委托 · delegate</p>
+                    <p class="case-tile-summary">点击列表项时请求会带上一个 token 参数，但按钮上没有任何事件属性——因为事件是委托绑定在父容器上的。</p>
+                    <div class="case-tile-actions">
+                        <a href="delegated-event/delegated-event.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="delegated-event/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">04</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>命名空间事件签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> 事件命名空间 · event.namespace</p>
+                    <p class="case-tile-summary">点击“提交”按钮后账号会被签名提交，但同一元素上还挂着一个同名事件；hook 属性名里能看出命名空间。</p>
+                    <div class="case-tile-actions">
+                        <a href="namespaced-event/namespaced-event.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="namespaced-event/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">05</span>
+                        <span class="case-difficulty" title="难度 ★★★">★★★</span>
+                    </div>
+                    <h3>Ajax 全局签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> $.ajaxSetup · beforeSend</p>
+                    <p class="case-tile-summary">所有请求都会被全局拦截器追加一个 X-Sign 请求头，处理函数通过 $.ajaxSetup 注册——hook 会把它挂到全局变量。</p>
+                    <div class="case-tile-actions">
+                        <a href="ajax-signature/ajax-signature.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="ajax-signature/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">06</span>
+                        <span class="case-difficulty" title="难度 ★★★">★★★</span>
+                    </div>
+                    <h3>对象式绑定盲区</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> on 对象式绑定 · Hook 盲区</p>
+                    <p class="case-tile-summary">下单逻辑用 $('#form').on({ submit: handler }) 的对象式写法绑定。jQuery Hook 0.4 对对象式 on 存在盲区——这正是本靶场要暴露的问题。</p>
+                    <div class="case-tile-actions">
+                        <a href="object-form-event/object-form-event.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="object-form-event/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">07</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>响应解密</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> ajax success 回调 · AES-CBC 解密</p>
+                    <p class="case-tile-summary">接口返回的是一串密文，页面却能正常渲染报表——解密发生在 ajax 成功回调里，而回调里找不到明文。</p>
+                    <div class="case-tile-actions">
+                        <a href="aes-decrypt/aes-decrypt.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="aes-decrypt/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">08</span>
+                        <span class="case-difficulty" title="难度 ★">★</span>
+                    </div>
+                    <h3>下拉选项变更签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> change 事件 · 表单控件事件</p>
+                    <p class="case-tile-summary">选择仓库下拉项时自动发出预览请求，参数里的 tok 由 change 回调生成——同一下拉框上还挂着一个无关的 mousedown 事件。</p>
+                    <div class="case-tile-actions">
+                        <a href="change-event-sign/change-event-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="change-event-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">09</span>
+                        <span class="case-difficulty" title="难度 ★">★</span>
+                    </div>
+                    <h3>输入框实时签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> input 事件 · 实时预检</p>
+                    <p class="case-tile-summary">输入用户名时就实时发出预检请求，参数里的 fp 指纹是由 input 回调生成的，而且偷偷把密码也拼了进去。</p>
+                    <div class="case-tile-actions">
+                        <a href="input-value-sign/input-value-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="input-value-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">10</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>拖拽排序签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> mousedown 事件 · 事件对象取值</p>
+                    <p class="case-tile-summary">按住卡片开始拖拽时上报 dragTok，触发点是 mousedown，且令牌混入了鼠标坐标——静态看代码猜不出值，必须进回调观察。</p>
+                    <div class="case-tile-actions">
+                        <a href="mousedown-drag-sign/mousedown-drag-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="mousedown-drag-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">11</span>
+                        <span class="case-difficulty" title="难度 ★">★</span>
+                    </div>
+                    <h3>双击二次确认</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> dblclick 事件 · click 误导项</p>
+                    <p class="case-tile-summary">删除用户需要双击确认，单次 click 只会切换按钮样式。请求里的 conf 由 dblclick 简写回调生成。</p>
+                    <div class="case-tile-actions">
+                        <a href="dblclick-verify/dblclick-verify.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="dblclick-verify/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">12</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>原生监听混用盲区</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> addEventListener 原生监听 · Hook 覆盖范围</p>
+                    <p class="case-tile-summary">按钮上确实有 jQuery click 的 Hook 标记，但跟进去只有一句提示；真正签名的是同一按钮上的原生 addEventListener——jQuery Hook 覆盖不到。</p>
+                    <div class="case-tile-actions">
+                        <a href="native-listener-sign/native-listener-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="native-listener-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">13</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>批量勾选汇总签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> each 遍历 · 数据流追踪</p>
+                    <p class="case-tile-summary">批量出库的 sum 参数来自勾选行的遍历汇总，入口是普通 click，难点在数据流：要单步 each 才能看清汇总串怎么拼。</p>
+                    <div class="case-tile-actions">
+                        <a href="each-collect-sign/each-collect-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="each-collect-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">14</span>
+                        <span class="case-difficulty" title="难度 ★★★">★★★</span>
+                    </div>
+                    <h3>全局 Ajax 数据签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> $.ajaxPrefilter · 全局请求拦截</p>
+                    <p class="case-tile-summary">业务代码里没有任何签名逻辑，但每个 POST 的 body 都多了一个 sign。签名挂在 $.ajaxPrefilter 上，hook 0.4 不覆盖它。</p>
+                    <div class="case-tile-actions">
+                        <a href="global-ajax-sign/global-ajax-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="global-ajax-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">15</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>链式触发签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> trigger 主动触发 · 隐藏按钮</p>
+                    <p class="case-tile-summary">点“完成”按钮却由隐藏的“确认提交”发出请求——中间靠 trigger('click') 串联。顺着第一个回调往下读才能找到签名。</p>
+                    <div class="case-tile-actions">
+                        <a href="trigger-chain-sign/trigger-chain-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="trigger-chain-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">16</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>委托提交签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> submit 委托 · 动态表单</p>
+                    <p class="case-tile-summary">三张入库单是运行时生成的，submit 通过 on('submit', '.doc-form', fn) 委托在容器上。hook 标记不在表单上，而在容器上。</p>
+                    <div class="case-tile-actions">
+                        <a href="submit-delegate-sign/submit-delegate-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="submit-delegate-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">17</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>一次性令牌</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> one 一次性绑定 · off 解绑</p>
+                    <p class="case-tile-summary">优惠券领取用 .one('click') 绑定且领完主动 off——hook 0.4 既不标记 one，第二次点击也不会有请求，两个坑叠在一起。</p>
+                    <div class="case-tile-actions">
+                        <a href="one-time-token/one-time-token.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="one-time-token/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">18</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>防抖搜索签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> keyup 事件 · 防抖 debounce</p>
+                    <p class="case-tile-summary">序列号查询由 keyup 触发，外面套了 300ms 防抖。连续输入只会发一次请求，调试时容易误以为事件没触发。</p>
+                    <div class="case-tile-actions">
+                        <a href="keyup-debounce-sign/keyup-debounce-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="keyup-debounce-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">19</span>
+                        <span class="case-difficulty" title="难度 ★★★">★★★</span>
+                    </div>
+                    <h3>多事件共用盲区</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> 空格分隔多事件 · 同一回调复用</p>
+                    <p class="case-tile-summary">on('keydown blur', fn) 让回车和失焦共用同一回调，但 hook 只标记了第一个事件——第二个事件在属性面板上完全看不到，尽管它真的会发请求。</p>
+                    <div class="case-tile-actions">
+                        <a href="multi-space-event/multi-space-event.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="multi-space-event/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">20</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>右键菜单签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> contextmenu 事件 · 右键触发</p>
+                    <p class="case-tile-summary">在文件上右键才会上报 ctx 签名，左键点击只是高亮。contextmenu 被 preventDefault 拦下，系统菜单不会弹出，容易误判为没绑定。</p>
+                    <div class="case-tile-actions">
+                        <a href="contextmenu-sign/contextmenu-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="contextmenu-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">21</span>
+                        <span class="case-difficulty" title="难度 ★">★</span>
+                    </div>
+                    <h3>失焦自动校验</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> blur 失焦事件 · 无按钮交互</p>
+                    <p class="case-tile-summary">邮箱框失焦时自动校验并请求，页面没有任何按钮。昵称框绑的是 focus（获得焦点），是干扰项。</p>
+                    <div class="case-tile-actions">
+                        <a href="blur-auto-validate/blur-auto-validate.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="blur-auto-validate/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">22</span>
+                        <span class="case-difficulty" title="难度 ★★">★★</span>
+                    </div>
+                    <h3>JSON 请求体签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> JSON 请求体 · contentType</p>
+                    <p class="case-tile-summary">请求体是 JSON，sign 是对 JSON.stringify 后的字符串做哈希。字段顺序和数字类型都会影响结果，手拼对象很容易复现失败。</p>
+                    <div class="case-tile-actions">
+                        <a href="json-body-sign/json-body-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="json-body-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">23</span>
+                        <span class="case-difficulty" title="难度 ★">★</span>
+                    </div>
+                    <h3>悬停预览签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> mouseenter 悬停 · 无点击触发</p>
+                    <p class="case-tile-summary">鼠标进入商品卡片就发预览请求，完全不需要点击。mouseenter 是很多人排查时会漏掉的触发点。</p>
+                    <div class="case-tile-actions">
+                        <a href="hover-preview-sign/hover-preview-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="hover-preview-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+
+                <article class="case-tile">
+                    <div class="case-tile-head">
+                        <span class="case-tile-index">24</span>
+                        <span class="case-difficulty" title="难度 ★★★">★★★</span>
+                    </div>
+                    <h3>自定义事件签名</h3>
+                    <p class="case-tile-skills"><i class="fas fa-tags"></i> 自定义事件 · document 级监听盲区</p>
+                    <p class="case-tile-summary">按钮点击只抛出 app:submit 自定义事件，签名在 $(document) 上的同名监听里。document 不是元素节点，hook 无法写属性，只会留下全局变量。</p>
+                    <div class="case-tile-actions">
+                        <a href="custom-event-sign/custom-event-sign.html" class="gradient-btn small" target="_blank"><i class="fas fa-rocket"></i> 开始挑战</a>
+                        <a href="custom-event-sign/README.md" class="ghost-btn small" target="_blank">Writeup</a>
+                    </div>
+                </article>
+<!-- CASE_GRID_END -->
+            </div>
+
+            <div class="case-index-bar">
+                <a href="WRITEUPS.md" class="ghost-btn" target="_blank"><i class="fas fa-book"></i> 查看全部 Writeups</a>
+                <a href="https://github.com/JSREI/jQuery-hook-goat/issues" class="ghost-btn" target="_blank"><i class="fas fa-lightbulb"></i> 提交新靶场提案</a>
             </div>
         </div>
-        <footer>
-            <p>© 2024 <a target="_blank" href="https://github.com/JSREI/jQuery-hook" style="color: white">jQuery Hook</a> 靶场 - 由 <a href="https://github.com/JSREI" target="_blank" style="color: white">JSREI</a> 提供</p>
-        </footer>
     </div>
 
     <!-- 第二屏：交流群 -->
-    <div id="section2" class="section">
+    <div id="section2" class="section section-dark">
         <div class="content-wrapper">
             <h3 style="color: #42b983; margin-bottom: 2rem; text-align: center; font-size: 3rem;">逆向技术交流群</h3>
             <div class="qr-code-wrapper">

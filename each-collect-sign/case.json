@@ -1,0 +1,48 @@
+{
+  "slug": "each-collect-sign",
+  "title": "批量勾选汇总签名靶场",
+  "order": 13,
+  "difficulty": 2,
+  "summary": "批量出库的 sum 参数来自勾选行的遍历汇总，入口是普通 click，难点在数据流：要单步 each 才能看清汇总串怎么拼。",
+  "goal": "还原汇总串的拼装规则和 sum 的算法",
+  "skills": [
+    "each 遍历",
+    "数据流追踪",
+    ":checked 选择器"
+  ],
+  "verify": [
+    {
+      "description": "勾选 SKU-1 与 SKU-3 后汇总，rows 应为按 DOM 顺序的 'SKU-1|5;SKU-3|99'",
+      "actions": [
+        {
+          "type": "click",
+          "selector": ".sku-check[data-sku='SKU-1']"
+        },
+        {
+          "type": "click",
+          "selector": ".sku-check[data-sku='SKU-3']"
+        },
+        {
+          "type": "click",
+          "selector": "#sumBtn"
+        }
+      ],
+      "expectRequest": {
+        "method": "GET",
+        "urlContains": "verify",
+        "query": {
+          "rows": "SKU-1|5;SKU-3|99",
+          "sum": "e9d6d177ac6aeaf5"
+        }
+      }
+    },
+    {
+      "description": "汇总入口应标记在 #sumBtn 的 click 属性上",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#sumBtn",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    }
+  ]
+}

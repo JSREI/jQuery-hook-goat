@@ -1,0 +1,60 @@
+{
+  "slug": "multi-space-event",
+  "title": "多事件共用盲区靶场",
+  "hookExpectation": "blind",
+  "order": 19,
+  "difficulty": 3,
+  "summary": "on('keydown blur', fn) 让回车和失焦共用同一回调，但 hook 只标记了第一个事件——第二个事件在属性面板上完全看不到，尽管它真的会发请求。",
+  "goal": "在 blur 分支被 Hook 漏掉的情况下，仍然还原 code 的算法",
+  "skills": [
+    "空格分隔多事件",
+    "同一回调复用",
+    "Hook 0.4 缓存缺陷"
+  ],
+  "verify": [
+    {
+      "description": "在工号框按回车触发 keydown 分支，请求应带上正确的 code",
+      "actions": [
+        {
+          "type": "press",
+          "selector": "#staffId",
+          "key": "Enter"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "staffId=alice&from=keydown&code=833a534c5696eb",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "首个事件 keydown 会被正常标记",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#staffId",
+        "attrPrefix": "cc11001100-jquery-keydown-event-function"
+      }
+    },
+    {
+      "description": "已知盲区：共用回调的第二个事件 blur 不会产生属性",
+      "actions": [],
+      "expectNoElementAttr": {
+        "selector": "#staffId",
+        "attrPrefix": "cc11001100-jquery-blur-event-function"
+      }
+    },
+    {
+      "description": "但失焦确实会发请求，说明逻辑照常执行，只是 Hook 没记录",
+      "actions": [
+        {
+          "type": "press",
+          "selector": "#staffId",
+          "key": "Tab"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "from=blur&code=833a534c5696eb",
+        "method": "GET"
+      }
+    }
+  ]
+}

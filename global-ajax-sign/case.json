@@ -1,0 +1,47 @@
+{
+  "slug": "global-ajax-sign",
+  "title": "全局 Ajax 数据签名靶场",
+  "order": 14,
+  "difficulty": 3,
+  "summary": "业务代码里没有任何签名逻辑，但每个 POST 的 body 都多了一个 sign。签名挂在 $.ajaxPrefilter 上，hook 0.4 不覆盖它。",
+  "goal": "找出 sign 的注入位置与计算算法",
+  "skills": [
+    "$.ajaxPrefilter",
+    "全局请求拦截",
+    "调用栈定位"
+  ],
+  "verify": [
+    {
+      "description": "点击登录后，POST body 应带上由 ajaxPrefilter 追加的 sign",
+      "actions": [
+        {
+          "type": "type",
+          "selector": "#username",
+          "text": "alice"
+        },
+        {
+          "type": "type",
+          "selector": "#password",
+          "text": "goat2024"
+        },
+        {
+          "type": "click",
+          "selector": "#loginBtn"
+        }
+      ],
+      "expectRequest": {
+        "method": "POST",
+        "urlContains": "verify",
+        "bodyContains": "sign=4e8dca21e21e65eb"
+      }
+    },
+    {
+      "description": "业务按钮上的 click 标记只是干扰，真正签名不在它里面",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#loginBtn",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    }
+  ]
+}

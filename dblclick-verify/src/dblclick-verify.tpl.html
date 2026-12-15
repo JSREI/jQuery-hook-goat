@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双击二次确认靶场</title>
+    <link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+    <header class="case-header">
+        <h1>双击二次确认靶场</h1>
+        <span class="case-badge">难度 ★ · dblclick 简写</span>
+    </header>
+    <main class="case-main">
+        <div class="case-card">
+            <h2>删除确认</h2>
+            <p style="font-size:13px;color:#68788c;margin:0 0 14px;">
+                双击“确认删除”才会真正提交，请求里带一个 <code>conf</code>。目标：还原 <code>conf</code> 的算法。
+            </p>
+            <div id="userList">
+                <div class="user-row"><span>alice</span><button type="button" class="del-btn" data-name="alice">确认删除</button></div>
+                <div class="user-row"><span>bob</span><button type="button" class="del-btn" data-name="bob">确认删除</button></div>
+            </div>
+            <div id="delStatus" class="case-status"></div>
+            <style>
+                .user-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border: 1px solid #d5dde8; border-radius: 4px; margin-bottom: 8px; background: #f9fbfd; }
+                .del-btn { padding: 6px 14px; border: 1px solid #d0342c; color: #d0342c; background: #fff; border-radius: 3px; cursor: pointer; }
+                .del-btn:hover { background: #d0342c; color: #fff; }
+            </style>
+        </div>
+    </main>
+    <footer class="case-footer">
+        搞不定？<a href="../README.md" target="_blank">点此查看图文解说</a> ·
+        <a href="../../index.html">返回靶场目录</a>
+    </footer>
+    <script src="../../assets/libs/jquery-3.5.1.min.js"></script>
+    <script src="../../assets/libs/crypto-js-4.1.1.min.js"></script>
+    <script>
+{{LOGIC_BEFORE}}
+
+{{LOGIC}}
+
+{{LOGIC_AFTER}}
+    </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax 全局签名靶场</title>
+    <link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+    <header class="case-header">
+        <h1>Ajax 全局签名靶场</h1>
+        <span class="case-badge">难度 ★★★ · $.ajaxSetup</span>
+    </header>
+    <main class="case-main">
+        <div class="case-card">
+            <h2>天气查询</h2>
+            <p style="font-size:13px;color:#68788c;margin:0 0 14px;">
+                选择城市并点击查询，观察 Network 面板。注意：请求头里会多出一个签名，而业务代码里找不到它的生成位置。
+            </p>
+            <div class="case-field">
+                <label for="city">城市</label>
+                <select id="city">
+                    <option value="beijing">北京</option>
+                    <option value="shanghai">上海</option>
+                    <option value="guangzhou">广州</option>
+                </select>
+            </div>
+            <button type="button" class="case-btn" id="queryBtn">查询天气</button>
+            <div class="case-status" id="ajaxStatus"></div>
+        </div>
+    </main>
+    <footer class="case-footer">
+        搞不定？<a href="../README.md" target="_blank">点此查看图文解说</a> ·
+        <a href="../../index.html">返回靶场目录</a>
+    </footer>
+    <script src="../../assets/libs/jquery-3.5.1.min.js"></script>
+    <script src="../../assets/libs/crypto-js-4.1.1.min.js"></script>
+    <script>
+{{LOGIC_BEFORE}}
+
+{{LOGIC}}
+
+{{LOGIC_AFTER}}
+    </script>
+</body>
+</html>

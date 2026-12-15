@@ -1,0 +1,44 @@
+{
+  "slug": "dblclick-verify",
+  "title": "双击二次确认靶场",
+  "order": 11,
+  "difficulty": 1,
+  "summary": "删除用户需要双击确认，单次 click 只会切换按钮样式。请求里的 conf 由 dblclick 简写回调生成。",
+  "goal": "还原 conf 的算法，并指出为什么单击没有请求",
+  "skills": [
+    "dblclick 事件",
+    "click 误导项",
+    "简写方法 Hook"
+  ],
+  "verify": [
+    {
+      "description": "双击 alice 的删除按钮后，请求应带上正确的 conf",
+      "actions": [
+        {
+          "type": "dblclick",
+          "selector": ".del-btn[data-name='alice']"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "name=alice&conf=2bd806c97f0e00af",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "按钮上应同时存在 click（干扰）和 dblclick（真实）两个 Hook 标记",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": ".del-btn[data-name='alice']",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    },
+    {
+      "description": "dblclick 才是加密入口",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": ".del-btn[data-name='alice']",
+        "attrPrefix": "cc11001100-jquery-dblclick-event-function"
+      }
+    }
+  ]
+}

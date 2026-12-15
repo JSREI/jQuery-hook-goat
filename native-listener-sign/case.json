@@ -1,0 +1,59 @@
+{
+  "slug": "native-listener-sign",
+  "title": "原生监听混用盲区靶场",
+  "order": 12,
+  "difficulty": 2,
+  "summary": "按钮上确实有 jQuery click 的 Hook 标记，但跟进去只有一句提示；真正签名的是同一按钮上的原生 addEventListener——jQuery Hook 覆盖不到。",
+  "goal": "在 jQuery Hook 指错方向的情况下，找到 sig 的真正来源",
+  "skills": [
+    "addEventListener 原生监听",
+    "Hook 覆盖范围",
+    "事件监听面板 / XHR 断点"
+  ],
+  "verify": [
+    {
+      "description": "点击登录后，请求应带上原生监听生成的 sig",
+      "actions": [
+        {
+          "type": "type",
+          "selector": "#username",
+          "text": "alice"
+        },
+        {
+          "type": "type",
+          "selector": "#password",
+          "text": "goat2024"
+        },
+        {
+          "type": "click",
+          "selector": "#loginBtn"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "username=alice&sig=2a95f315c230e77d",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "干扰项：按钮上确实有 jQuery click 标记，但它不是加密入口",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#loginBtn",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    },
+    {
+      "description": "原生监听不会产生第二个 jQuery 标记，只有一个 jQuery 回调",
+      "actions": [
+        {
+          "type": "click",
+          "selector": "#loginBtn"
+        }
+      ],
+      "expectEvaluate": {
+        "expression": "[...document.querySelector('#loginBtn').attributes].filter(a => a.name.startsWith('cc11001100-jquery-click-event-function')).length",
+        "equals": 1
+      }
+    }
+  ]
+}

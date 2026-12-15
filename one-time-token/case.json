@@ -1,0 +1,72 @@
+{
+  "slug": "one-time-token",
+  "title": "一次性令牌靶场",
+  "hookExpectation": "blind",
+  "order": 17,
+  "difficulty": 2,
+  "summary": "优惠券领取用 .one('click') 绑定且领完主动 off——hook 0.4 既不标记 one，第二次点击也不会有请求，两个坑叠在一起。",
+  "goal": "找到 ott 的生成逻辑，并解释为什么第二次点击没有请求",
+  "skills": [
+    "one 一次性绑定",
+    "off 解绑",
+    "Hook 盲区"
+  ],
+  "verify": [
+    {
+      "description": "首次点击领取后，请求应带上正确的 ott",
+      "actions": [
+        {
+          "type": "type",
+          "selector": "#account",
+          "text": "alice"
+        },
+        {
+          "type": "click",
+          "selector": "#claimBtn"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "account=alice&ott=c3022d01e24859",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "hook 0.4 的盲区：one 绑定不会在按钮上留下 click 属性",
+      "actions": [],
+      "expectNoElementAttr": {
+        "selector": "#claimBtn",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    },
+    {
+      "description": "首次点击只应发出一次领取请求（之后事件已 off）",
+      "actions": [
+        {
+          "type": "type",
+          "selector": "#account",
+          "text": "alice"
+        },
+        {
+          "type": "click",
+          "selector": "#claimBtn"
+        },
+        {
+          "type": "click",
+          "selector": "#claimBtn"
+        },
+        {
+          "type": "click",
+          "selector": "#claimBtn"
+        }
+      ],
+      "expectRequestCount": {
+        "match": {
+          "urlContains": "ott=",
+          "method": "GET"
+        },
+        "exact": 1,
+        "waitMs": 400
+      }
+    }
+  ]
+}

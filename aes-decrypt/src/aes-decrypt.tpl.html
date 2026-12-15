@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>响应解密靶场</title>
+    <link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+    <header class="case-header">
+        <h1>响应解密靶场</h1>
+        <span class="case-badge">难度 ★★ · 响应解密</span>
+    </header>
+    <main class="case-main">
+        <div class="case-card">
+            <h2>月度报表</h2>
+            <p style="font-size:13px;color:#68788c;margin:0 0 14px;">
+                点击“加载报表”，页面会出现三行数据。目标：不用页面本身，自己把密文解出来，并说出 10 月 1 日那一行的金额。
+            </p>
+            <button type="button" class="case-btn" id="loadBtn">加载报表</button>
+            <div class="case-status" id="reportStatus"></div>
+            <table style="width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;">
+                <thead>
+                    <tr style="background:#f4f7fb;">
+                        <th style="text-align:left;padding:8px 10px;border:1px solid #d5dde8;">日期</th>
+                        <th style="text-align:left;padding:8px 10px;border:1px solid #d5dde8;">金额</th>
+                        <th style="text-align:left;padding:8px 10px;border:1px solid #d5dde8;">项目</th>
+                    </tr>
+                </thead>
+                <tbody id="reportBody"></tbody>
+            </table>
+        </div>
+    </main>
+    <footer class="case-footer">
+        搞不定？<a href="../README.md" target="_blank">点此查看图文解说</a> ·
+        <a href="../../index.html">返回靶场目录</a>
+    </footer>
+    <script src="../../assets/libs/jquery-3.5.1.min.js"></script>
+    <script src="../../assets/libs/crypto-js-4.1.1.min.js"></script>
+    <script>
+{{LOGIC_BEFORE}}
+
+{{LOGIC}}
+
+{{LOGIC_AFTER}}
+    </script>
+</body>
+</html>

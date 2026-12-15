@@ -1,0 +1,26 @@
+{
+  "name": "jquery-hook-goat-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build and verification tooling for the jQuery Hook Goat range",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:check": "node build.mjs --check",
+    "verify": "node verify.mjs --lint",
+    "verify:json": "node verify.mjs --json --lint --report reports/verify-report.json",
+    "index": "node export-index.mjs",
+    "index:check": "node export-index.mjs --check",
+    "coverage": "node coverage-matrix.mjs",
+    "coverage:check": "node coverage-matrix.mjs --check",
+    "probe": "node probe-hook.mjs",
+    "drive": "node drive-all.mjs"
+  },
+  "devDependencies": {
+    "@babel/generator": "^7.26.2",
+    "@babel/parser": "^7.26.2",
+    "@babel/traverse": "^7.26.1",
+    "@babel/types": "^7.26.0",
+    "puppeteer-core": "^23.9.0"
+  }
+}

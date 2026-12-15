@@ -1,0 +1,57 @@
+{
+  "slug": "custom-event-sign",
+  "title": "自定义事件签名靶场",
+  "hookExpectation": "blind",
+  "order": 24,
+  "difficulty": 3,
+  "summary": "按钮点击只抛出 app:submit 自定义事件，签名在 $(document) 上的同名监听里。document 不是元素节点，hook 无法写属性，只会留下全局变量。",
+  "goal": "还原 sig 的算法，并说明 document 级监听为什么在元素上看不到",
+  "skills": [
+    "自定义事件",
+    "document 级监听盲区",
+    "全局变量排查"
+  ],
+  "verify": [
+    {
+      "description": "点击提交后，自定义事件监听应发出带正确 sig 的请求",
+      "actions": [
+        {
+          "type": "click",
+          "selector": "#submitBtn"
+        },
+        {
+          "type": "wait",
+          "ms": 200
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "serial=SN-42&sig=80096fc3b9554a4c",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "按钮上只有普通 click 标记，真正签名不在它里面",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#submitBtn",
+        "attrPrefix": "cc11001100-jquery-click-event-function"
+      }
+    },
+    {
+      "description": "已知盲区：$(document) 不是元素节点，html/body 上都不会出现自定义事件属性",
+      "actions": [],
+      "expectNoElementAttr": {
+        "selector": "html",
+        "attrPrefix": "cc11001100-jquery-appsubmit-event-function"
+      }
+    },
+    {
+      "description": "替代线索：hook 仍把回调存进了全局变量 cc11001100__appsubmit__*（冒号被剥离）",
+      "actions": [],
+      "expectEvaluate": {
+        "expression": "Object.keys(window).some(k => k.startsWith('cc11001100__appsubmit') && typeof window[k] === 'function')",
+        "equals": true
+      }
+    }
+  ]
+}

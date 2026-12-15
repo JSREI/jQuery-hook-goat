@@ -1,0 +1,83 @@
+{
+  "slug": "keyup-debounce-sign",
+  "title": "防抖搜索签名靶场",
+  "order": 18,
+  "difficulty": 2,
+  "summary": "序列号查询由 keyup 触发，外面套了 300ms 防抖。连续输入只会发一次请求，调试时容易误以为事件没触发。",
+  "goal": "还原 q 的生成逻辑，并说明防抖对调试的影响",
+  "skills": [
+    "keyup 事件",
+    "防抖 debounce",
+    "定时器断点"
+  ],
+  "verify": [
+    {
+      "description": "在序列号框输入 SN-8899 并等待防抖结束后，请求应带上正确的 q",
+      "actions": [
+        {
+          "type": "fill",
+          "selector": "#serial",
+          "text": "SN-8899"
+        },
+        {
+          "type": "press",
+          "selector": "#serial",
+          "key": "End"
+        },
+        {
+          "type": "wait",
+          "ms": 500
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "serial=SN-8899&q=f975de46c1e2",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "输入框上应标记 keyup，而不是 input 或 change",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#serial",
+        "attrPrefix": "cc11001100-jquery-keyup-event-function"
+      }
+    },
+    {
+      "description": "防抖期间连续按键只应产生一次请求",
+      "actions": [
+        {
+          "type": "fill",
+          "selector": "#serial",
+          "text": "SN-8899"
+        },
+        {
+          "type": "press",
+          "selector": "#serial",
+          "key": "End"
+        },
+        {
+          "type": "press",
+          "selector": "#serial",
+          "key": "End"
+        },
+        {
+          "type": "press",
+          "selector": "#serial",
+          "key": "End"
+        },
+        {
+          "type": "wait",
+          "ms": 600
+        }
+      ],
+      "expectRequestCount": {
+        "match": {
+          "urlContains": "q=",
+          "method": "GET"
+        },
+        "exact": 1,
+        "waitMs": 400
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>命名空间事件签名靶场</title>
+    <link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+    <header class="case-header">
+        <h1>命名空间事件签名靶场</h1>
+        <span class="case-badge">难度 ★★ · 事件命名空间</span>
+    </header>
+    <main class="case-main">
+        <div class="case-card">
+            <h2>草稿编辑</h2>
+            <p style="font-size:13px;color:#68788c;margin:0 0 14px;">
+                填写账号后点击“临时保存”，观察请求里的 <code>sign</code> 参数。注意：这个按钮上不止一个 click 事件。
+            </p>
+            <div class="case-field">
+                <label for="account">账号</label>
+                <input type="text" id="account" placeholder="例如 alice">
+            </div>
+            <button type="button" class="case-btn" id="saveBtn">临时保存</button>
+            <div class="case-status" id="nsStatus"></div>
+        </div>
+    </main>
+    <footer class="case-footer">
+        搞不定？<a href="../README.md" target="_blank">点此查看图文解说</a> ·
+        <a href="../../index.html">返回靶场目录</a>
+    </footer>
+    <script src="../../assets/libs/jquery-3.5.1.min.js"></script>
+    <script src="../../assets/libs/crypto-js-4.1.1.min.js"></script>
+    <script>
+{{LOGIC_BEFORE}}
+
+{{LOGIC}}
+
+{{LOGIC_AFTER}}
+    </script>
+</body>
+</html>

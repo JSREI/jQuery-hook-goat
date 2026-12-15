@@ -1,0 +1,44 @@
+{
+  "slug": "submit-delegate-sign",
+  "title": "委托提交签名靶场",
+  "order": 16,
+  "difficulty": 2,
+  "summary": "三张入库单是运行时生成的，submit 通过 on('submit', '.doc-form', fn) 委托在容器上。hook 标记不在表单上，而在容器上。",
+  "goal": "还原 sign 的生成逻辑，并解释为什么表单上没有事件属性",
+  "skills": [
+    "submit 委托",
+    "动态表单",
+    "容器级 Hook"
+  ],
+  "verify": [
+    {
+      "description": "提交第一张入库单（WH-A，数量 12）后，请求应带上正确的 sign",
+      "actions": [
+        {
+          "type": "submit",
+          "selector": "#formHost form[data-no='DOC-1001']"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "warehouse=WH-A&qty=12&sign=61878ad2b7c1f1f1",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "submit Hook 应打在容器 #formHost 上",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": "#formHost",
+        "attrPrefix": "cc11001100-jquery-submit-event-function"
+      }
+    },
+    {
+      "description": "动态表单自身不会有 Hook 标记（委托绑定在容器上）",
+      "actions": [],
+      "expectNoElementAttr": {
+        "selector": "#formHost form",
+        "attrPrefix": "cc11001100-jquery-submit-event-function"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "ajax-signature",
+  "title": "Ajax 全局签名靶场",
+  "hookExpectation": "none",
+  "difficulty": 3,
+  "summary": "所有请求都会被全局拦截器追加一个 X-Sign 请求头，处理函数通过 $.ajaxSetup 注册——hook 会把它挂到全局变量。",
+  "goal": "还原 X-Sign 请求头的生成算法",
+  "skills": [
+    "$.ajaxSetup",
+    "beforeSend",
+    "请求头签名"
+  ],
+  "noiseBlocks": 480,
+  "verify": [
+    {
+      "description": "点击查询后发出的 ajax 请求应带上正确的 X-Sign 请求头",
+      "actions": [
+        {
+          "type": "selectOption",
+          "selector": "#city",
+          "value": "beijing"
+        },
+        {
+          "type": "click",
+          "selector": "#queryBtn"
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "api/weather.json",
+        "method": "GET",
+        "headerName": "x-sign",
+        "headerContains": "c0300b215e5f1d751bef3636"
+      }
+    },
+    {
+      "description": "hook 应把 ajaxSetup 的配置对象挂到全局变量 cc11001100__ajaxSetup__1，其 beforeSend 就是签名函数",
+      "actions": [],
+      "expectEvaluate": {
+        "equals": true,
+        "expression": "typeof window['cc11001100__ajaxSetup__1'] === 'object' && typeof window['cc11001100__ajaxSetup__1'].beforeSend === 'function'"
+      }
+    }
+  ],
+  "order": 5
+}

@@ -1,0 +1,201 @@
+/*
+ * 靶场公共样式：模拟 2010 年代 jQuery 系统常见的浅色后台界面。
+ * 每个靶场可以在此基础上叠加自己的样式。
+ */
+
+:root {
+    --case-primary: #2d6cdf;
+    --case-primary-dark: #1f51b0;
+    --case-success: #1a9c4a;
+    --case-danger: #d0342c;
+    --case-warning: #b7791f;
+    --case-bg: #eef2f7;
+    --case-panel: #ffffff;
+    --case-border: #d5dde8;
+    --case-text: #24303f;
+    --case-muted: #68788c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--case-text);
+    background: linear-gradient(135deg, #eef2f7 0%, #dbe6f3 100%);
+    display: flex;
+    flex-direction: column;
+}
+
+.case-header {
+    background: linear-gradient(135deg, #2d6cdf 0%, #1f51b0 100%);
+    color: #fff;
+    padding: 14px 24px;
+    box-shadow: 0 2px 8px rgba(20, 40, 80, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.case-header h1 {
+    font-size: 18px;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.case-header .case-badge {
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.case-main {
+    flex: 1;
+    width: 100%;
+    max-width: 860px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.case-card {
+    background: var(--case-panel);
+    border: 1px solid var(--case-border);
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(30, 50, 90, 0.06);
+    padding: 22px 24px;
+}
+
+.case-card + .case-card {
+    margin-top: 16px;
+}
+
+.case-card h2 {
+    font-size: 16px;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--case-border);
+}
+
+.case-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.case-field label {
+    font-size: 13px;
+    color: var(--case-muted);
+}
+
+.case-field input,
+.case-field select {
+    padding: 9px 10px;
+    border: 1px solid var(--case-border);
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.case-field input:focus,
+.case-field select:focus {
+    border-color: var(--case-primary);
+    box-shadow: 0 0 0 3px rgba(45, 108, 223, 0.12);
+}
+
+.case-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    background: var(--case-primary);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.case-btn:hover {
+    background: var(--case-primary-dark);
+}
+
+.case-btn:active {
+    transform: scale(0.98);
+}
+
+.case-btn.secondary {
+    background: #8a99ad;
+}
+
+.case-btn.secondary:hover {
+    background: #6f7f95;
+}
+
+.case-status {
+    font-size: 13px;
+    color: var(--case-muted);
+    margin-top: 10px;
+    min-height: 18px;
+    word-break: break-all;
+}
+
+.case-status.ok {
+    color: var(--case-success);
+}
+
+.case-status.err {
+    color: var(--case-danger);
+}
+
+.case-preview {
+    margin-top: 12px;
+    background: #f7f9fc;
+    border: 1px dashed var(--case-border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    color: #41526b;
+    word-break: break-all;
+}
+
+.case-preview:empty {
+    display: none;
+}
+
+.case-footer {
+    text-align: center;
+    font-size: 13px;
+    color: #8797ab;
+    padding: 18px 16px 26px;
+}
+
+.case-footer a {
+    color: var(--case-primary);
+    text-decoration: none;
+}
+
+.case-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .case-header h1 {
+        font-size: 15px;
+    }
+    .case-card {
+        padding: 16px;
+    }
+}

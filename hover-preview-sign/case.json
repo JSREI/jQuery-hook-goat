@@ -1,0 +1,40 @@
+{
+  "slug": "hover-preview-sign",
+  "title": "悬停预览签名靶场",
+  "order": 23,
+  "difficulty": 1,
+  "summary": "鼠标进入商品卡片就发预览请求，完全不需要点击。mouseenter 是很多人排查时会漏掉的触发点。",
+  "goal": "还原 pv 的算法，并说明如何用非点击方式触发",
+  "skills": [
+    "mouseenter 悬停",
+    "无点击触发",
+    "鼠标位置"
+  ],
+  "verify": [
+    {
+      "description": "鼠标移入 SKU-9 卡片后，请求应带上正确的 pv",
+      "actions": [
+        {
+          "type": "hover",
+          "selector": ".product-card[data-sku='SKU-9']"
+        },
+        {
+          "type": "wait",
+          "ms": 200
+        }
+      ],
+      "expectRequest": {
+        "urlContains": "sku=SKU-9&pv=f2d9339bb2a62f",
+        "method": "GET"
+      }
+    },
+    {
+      "description": "卡片上应标记 mouseenter",
+      "actions": [],
+      "expectElementAttr": {
+        "selector": ".product-card[data-sku='SKU-9']",
+        "attrPrefix": "cc11001100-jquery-mouseenter-event-function"
+      }
+    }
+  ]
+}
